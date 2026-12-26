@@ -1,0 +1,183 @@
+{
+ "arten": [
+  "kiefer",
+  "eiche",
+  "birke",
+  "robinie",
+  "pappel",
+  "strauch",
+  "jungbaum",
+  "farn",
+  "altkiefer",
+  "laerche",
+  "zirbe",
+  "fichte",
+  "latsche"
+ ],
+ "modell": {
+  "kiefer": {
+   "krone": 0.345,
+   "krone_huelle": 0.449,
+   "krone_aussen": 0.415,
+   "kronenansatz": 0.574
+  },
+  "eiche": {
+   "krone": 0.401,
+   "krone_huelle": 0.521,
+   "krone_aussen": 0.487,
+   "kronenansatz": 0.393
+  },
+  "birke": {
+   "krone": 0.361,
+   "krone_huelle": 0.469,
+   "krone_aussen": 0.437,
+   "kronenansatz": 0.277
+  },
+  "robinie": {
+   "krone": 0.452,
+   "krone_huelle": 0.588,
+   "krone_aussen": 0.587,
+   "kronenansatz": 0.356
+  },
+  "pappel": {
+   "krone": 0.41,
+   "krone_huelle": 0.533,
+   "krone_aussen": 0.488,
+   "kronenansatz": 0.356
+  },
+  "altkiefer": {
+   "krone": 0.44,
+   "krone_huelle": 0.572,
+   "krone_aussen": 0.565,
+   "kronenansatz": 0.615
+  },
+  "jungbaum": {
+   "krone": 0.471,
+   "krone_huelle": 0.612,
+   "krone_aussen": 0.641,
+   "kronenansatz": 0.214
+  },
+  "strauch": {
+   "krone": 0.71,
+   "krone_huelle": 0.923,
+   "krone_aussen": 0.97,
+   "kronenansatz": 0.047
+  },
+  "farn": {
+   "krone": 1.112,
+   "krone_huelle": 1.112,
+   "krone_aussen": 1.167,
+   "kronenansatz": 0.0
+  },
+  "ahorn": {
+   "krone": 0.638,
+   "krone_huelle": 0.829,
+   "krone_berlin": 0.795,
+   "kronenansatz": 0.18
+  },
+  "linde": {
+   "krone": 0.592,
+   "krone_huelle": 0.77,
+   "krone_berlin": 0.726,
+   "kronenansatz": 0.17
+  },
+  "laerche": {
+   "krone": 0.386,
+   "krone_huelle": 0.444,
+   "krone_aussen": 0.429,
+   "kronenansatz": 0.192
+  },
+  "zirbe": {
+   "krone": 0.476,
+   "krone_huelle": 0.571,
+   "krone_aussen": 0.503,
+   "kronenansatz": 0.07
+  },
+  "fichte": {
+   "krone": 0.385,
+   "krone_huelle": 0.501,
+   "krone_aussen": 0.451,
+   "kronenansatz": 0.095
+  },
+  "latsche": {
+   "krone": 0.836,
+   "krone_huelle": 1.087,
+   "krone_aussen": 0.98,
+   "kronenansatz": 0.0
+  }
+ },
+ "modell_hinweis": "Werte fuer alle Arten der Karte Teufelsberg (Baeume, Altkiefer, Unterholz). krone = flaechengleicher Durchmesser der Kronenhuelle (Draufsicht) / 1,3 (Hoehe 1); breite() in src/berlin.js zeichnet die Krone damit 1,3-mal so breit wie die gemessene Kronenflaeche, das Kronendach deckt dann wie im Luftbild. kronenansatz = Anteil der Hoehe. Fuer ahorn und linde auf dem Teufelsberg diese Werte statt baeume/baeume.json nehmen.",
+ "impostor": {
+  "datei": "impostor.webp",
+  "normal": "impostor_normal.webp",
+  "breite": 2048,
+  "hoehe": 7680,
+  "spalten": 8,
+  "zeilen": 30,
+  "kachel_px": 256,
+  "rahmen_m": 1.14,
+  "mitte_y": 0.5,
+  "elevationen_grad": [
+   4,
+   26,
+   48,
+   76
+  ],
+  "azimute_grad": [
+   0,
+   90,
+   180,
+   270
+  ],
+  "arten": [
+   "kiefer",
+   "eiche",
+   "birke",
+   "robinie",
+   "pappel",
+   "ahorn",
+   "linde",
+   "strauch",
+   "jungbaum",
+   "farn",
+   "altkiefer",
+   "laerche",
+   "zirbe",
+   "fichte",
+   "latsche"
+  ],
+  "index": "art*16+elevation*4+azimut; art = Index in impostor.arten (gleich artIndex in assets/teufelsberg/baeume.json); Spalte=index%8, Zeile=floor(index/8) von oben"
+ },
+ "mitbenutzt": {
+  "datei": "../baeume/baeume.glb",
+  "arten": [
+   "ahorn",
+   "linde"
+  ],
+  "hinweis": "Modelle ahorn_nah/_mittel und linde_nah/_mittel aus Berlins baeume.glb (unveraendert); ihre Fernbilder stehen in diesem Atlas (Zeilen 10-13)"
+ },
+ "unterholz": {
+  "arten": [
+   "strauch",
+   "jungbaum",
+   "farn"
+  ],
+  "hinweis": "Unterholz (23.12.): gleiche Form wie Baeume (baeume.json arten/instanzen, Modelle <art>_nah/_mittel, Atlaszeilen); nah <= 800, mittel <= 200 Dreiecke. farn ohne Holz (Rosette aus Wedeln), krone = Durchmesser der Rosette."
+ },
+ "quellen": [
+  "Rinde: Poly Haven (CC0) pine_bark, jolcham_oak_bark_01, bark_willow_02, bark_brown_02; Birkenrinde erzeugt",
+  "Laub, Nadeln, Verzweigung: erzeugt (tools/baeume/wald_blatt.py, wald_arten.py), nicht nach einem bestimmten Baum",
+  "Alpenarten: Rinde Poly Haven (CC0) pine_bark, bark_brown_02, bark_willow_02, knotted_pine_bark; Nadeln und Wuchs erzeugt (tools/baeume/wald_alpen.py), nicht nach einem bestimmten Baum"
+ ],
+ "alpen": {
+  "arten": [
+   "laerche",
+   "zirbe",
+   "fichte",
+   "latsche"
+  ],
+  "material": "nadel",
+  "hinweis": "Alpenarten (24.12., Karte Cinque Torri, tools/baeume/wald_alpen.py): Nadelbaeume mit Quirlen und gezeichneten Nadelkarten, eigenes Bild und Material 'nadel' in wald.glb. latsche = Bergkiefer als Krummholz (Unterholz-Budget nah <= 800, mittel <= 200; im Modell schmal, die Instanz macht sie bis 1,7-mal so breit). Fernbilder Zeilen 22-29. Farben im Bild fertig (Nachbesserung CT-03, 24.12.): daten/cinque/laerche_ton.py toent diesen Satz nicht mehr nach (nachtoenen false).",
+  "nachtoenen": false
+ }
+}

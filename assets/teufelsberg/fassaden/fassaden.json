@@ -1,0 +1,32 @@
+{
+ "station_beton": {
+  "breite_m": 20.0,
+  "hoehe_m": 20.0,
+  "achsen": 5,
+  "geschosse": 1
+ },
+ "station_blech": {
+  "breite_m": 20.0,
+  "hoehe_m": 20.0,
+  "achsen": 10,
+  "geschosse": 1
+ },
+ "station_putz": {
+  "breite_m": 20.0,
+  "hoehe_m": 20.0,
+  "achsen": 4,
+  "geschosse": 1
+ },
+ "station_skelett": {
+  "breite_m": 40.0,
+  "hoehe_m": 12.5,
+  "achsen": 8,
+  "geschosse": 1
+ },
+ "station_wandbild": {
+  "breite_m": 80.0,
+  "hoehe_m": 5.0,
+  "achsen": 16,
+  "geschosse": 1
+ }
+}

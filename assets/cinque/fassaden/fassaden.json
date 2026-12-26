@@ -1,0 +1,50 @@
+{
+ "alpin_stein": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 2,
+  "geschosse": 2
+ },
+ "alpin_holz": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 2,
+  "geschosse": 2
+ },
+ "alpin_putz": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 2,
+  "geschosse": 2
+ },
+ "alpin_mauer": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 1,
+  "geschosse": 1
+ },
+ "alpin_stadel": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 1,
+  "geschosse": 1
+ },
+ "alpin_beton": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 2,
+  "geschosse": 2
+ },
+ "alpin_blech": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 1,
+  "geschosse": 1
+ },
+ "alpin_schindel": {
+  "breite_m": 6.0,
+  "hoehe_m": 6.0,
+  "achsen": 1,
+  "geschosse": 1
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "hinweis": "Spielkoordinaten Teufelsberg (x = E - 380600, z = 5817750 - N, y = NHN - 30,6). Azimut = Grad von Nord im Uhrzeigersinn. turm_nah_* zusaetzlich zu turm_mittel bis 80 m, turm_mittel bis ~400 m, danach turm_fern. Kollision: turm_kollision.json (Turm + Dachzaun) und kugeln.json (Radome). Planen und herabhaengende Membranfetzen sind weich (keine Kollision).",
+ "turm": {
+  "achse": [
+   -38.74,
+   -135.47
+  ],
+  "radius": 8.34,
+  "dach_y": 101.16,
+  "kuppelboden_y": 127.2,
+  "quelle_radius": "LoD2 DEBE04YY50003TaW Teil U10EOy (Durchmesser 16,68 m)",
+  "achse_quelle": "Kugelmitte Turmkuppel aus Laser-DOM1 (LoD2-Grundriss-Mitte liegt 0,66 m daneben: -38,44/-134,89)"
+ },
+ "etagen": [
+  {
+   "name": "Dachebene (offen, Stuetzen)",
+   "boden_y": 101.16,
+   "decke_unten_y": 106.068,
+   "lichte_hoehe": 4.908
+  },
+  {
+   "name": "Etage 1 (lookout)",
+   "boden_y": 106.368,
+   "decke_unten_y": 111.276,
+   "lichte_hoehe": 4.908
+  },
+  {
+   "name": "Etage 2",
+   "boden_y": 111.576,
+   "decke_unten_y": 116.484,
+   "lichte_hoehe": 4.908
+  },
+  {
+   "name": "Etage 3",
+   "boden_y": 116.784,
+   "decke_unten_y": 121.692,
+   "lichte_hoehe": 4.908
+  },
+  {
+   "name": "Etage 4",
+   "boden_y": 121.992,
+   "decke_unten_y": 126.9,
+   "lichte_hoehe": 4.908
+  },
+  {
+   "name": "Kuppelraum",
+   "boden_y": 127.2,
+   "decke_unten_y": null,
+   "lichte_hoehe": null
+  }
+ ],
+ "kern": {
+  "mitte": [
+   -38.74,
+   -135.47
+  ],
+  "kante_aussen": 6.4,
+  "wand": 0.25,
+  "achse_u_az": 60.0,
+  "achse_w_az": 330.0,
+  "tueren": [
+   {
+    "flaeche_az": 150.0,
+    "u": [
+     0.1,
+     1.3
+    ],
+    "hoehe": 2.3,
+    "hinweis": "je Ebene; Dachebene = Zugang vom Hauptdach (Flaggenwand)"
+   },
+   {
+    "flaeche_az": 60.0,
+    "w": [
+     -1.2,
+     -0.1
+    ],
+    "hoehe": 2.3,
+    "hinweis": "je Ebene, in den Flur vor dem Aufzug"
+   }
+  ]
+ },
+ "treppe": {
+  "art": "zweilaeufig gegenlaeufig",
+  "stufen_je_lauf": 14,
+  "steigung": 0.186,
+  "auftritt": 0.2538,
+  "lauf_a_u": [
+   -2.95,
+   -1.6
+  ],
+  "lauf_b_u": [
+   -0.7,
+   0.65
+  ],
+  "lauf_w": [
+   -1.65,
+   1.65
+  ],
+  "laufbreite": 1.35,
+  "treppenauge": 0.9,
+  "lichte_hoehe": 4.908,
+  "podest_w": [
+   -2.95,
+   -1.65
+  ],
+  "zwischenpodest_w": [
+   1.65,
+   2.95
+  ],
+  "auge_ecken_xz": [
+   [
+    -39.301,
+    -133.241
+   ],
+   [
+    -38.521,
+    -133.691
+   ],
+   [
+    -40.171,
+    -136.549
+   ],
+   [
+    -40.951,
+    -136.099
+   ]
+  ]
+ },
+ "aufzug": {
+  "schacht_u": [
+   0.85,
+   2.95
+  ],
+  "schacht_w": [
+   0.85,
+   2.95
+  ],
+  "innen_m": [
+   2.1,
+   2.1
+  ],
+  "offen": true,
+  "von_y": 101.16,
+  "bis_y": 127.2,
+  "ecken_xz": [
+   [
+    -38.429,
+    -136.631
+   ],
+   [
+    -36.61,
+    -137.681
+   ],
+   [
+    -37.66,
+    -139.5
+   ],
+   [
+    -39.479,
+    -138.45
+   ]
+  ],
+  "tuer_u": [
+   1.35,
+   2.45
+  ],
+  "tuer_hoehe": 2.3
+ },
+ "kuppelloch": {
+  "richtung": [
+   0.4814,
+   -0.2705,
+   0.8337
+  ],
+  "winkel_grad": 12.3,
+  "durchmesser_m": 3.65,
+  "mitte_y": 131.1,
+  "sichtbar_durchmesser_m": 4.11,
+  "unterkante_y": 129.19,
+  "kugel": "turm"
+ },
+ "panoramen": {
+  "teufelsberg_lookout": {
+   "pos": [
+    -41.44,
+    107.768,
+    -140.147
+   ],
+   "versatz_grad": -149.0,
+   "hinweis": "x_pano = (az_wahr + versatz)/360*Breite; aus GPS (4,1 m vom Turm), Kernwand hinter der Kamera und den Dachkuppeln im Bild"
+  },
+  "teufelsberg_roof": {
+   "pos": [
+    -20.3,
+    102.76,
+    -128.2
+   ],
+   "versatz_grad": 8.3,
+   "hinweis": "GPS Poly Haven; Richtung aus Turm, West-, Ost- und Britenkuppel (Abweichung < 1 Grad)"
+  }
+ },
+ "startpunkte_innen": {
+  "kuppelraum": [
+   -42.72,
+   128.2,
+   -133.17,
+   150.0
+  ],
+  "turmetage": [
+   -41.44,
+   107.37,
+   -140.15,
+   330.0
+  ],
+  "treppenhaus_dach": [
+   -35.83,
+   102.16,
+   -131.84,
+   330.0
+  ]
+ },
+ "startpunkte_hinweis": "[x, y, z, richtung]; y = Boden + 1,0 m, richtung = Azimut",
+ "materialien": {
+  "turm": "turm_farbe.jpg, turm_normal.jpg, turm_orm.jpg (turm.glb, dach.glb)",
+  "radom": "radom_farbe.jpg, radom_normal.jpg, radom_orm.jpg (radome.glb)"
+ },
+ "dreiecke": {
+  "turm_fern": 960,
+  "turm_mittel": 13984,
+  "turm_nah_treppe": 1740,
+  "turm_nah_kern": 216,
+  "turm_nah_kuppelraum": 324,
+  "zaun": 1420
+ }
+}

@@ -1,0 +1,11 @@
+Quelle des Streubilds für den Waldboden (Karte 2 „Teufelsberg“, Prüfung A1), 23.12.2026
+
+waldboden_farbe.jpg  = „Forest Leaves 04“ von Rob Tuytel, Poly Haven, https://polyhaven.com/a/forest_leaves_04
+                       Datei forest_leaves_04_diff_1k.jpg (1024 × 1024, 423 500 Byte, sha1 14da3e6c98b4820690870b356c574e846c4fcdca), unverändert
+                       abgerufen über https://api.polyhaven.com/files/forest_leaves_04 mit User-Agent drift-recherche/1.0
+Lizenz:                CC0 1.0 (Poly Haven, alle Assets), keine Namensnennung nötig; Name trotzdem genannt
+waldboden_farbe.bin  = dieselbe Datei als ASTC 4×4 mit 11 Mip-Stufen (tools/astc.swift über tools/astc.cjs, sha1 des JPG am Ende)
+
+Verwendung: src/berlin.js bodenMaterial (WALDDETAIL), Kachelgröße 1,5 m und 4,1 m gedreht, nur bis 38 m Abstand,
+um den linearen Mittelwert (0,2394 0,1286 0,0557) geteilt, damit die Farbe aus der Streu-Rechnung bleibt.
+Diese Datei wird nicht ausgeliefert (tools/build.cjs nimmt keine .txt). Übernommen in docs/QUELLEN-teufelsberg.md (Baustein Boden, Quellentabelle).

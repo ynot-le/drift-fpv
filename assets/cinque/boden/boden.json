@@ -1,0 +1,33 @@
+{
+ "fein": {
+  "datei": "fein.jpg",
+  "x0": 0,
+  "x1": 2560,
+  "z0": -1024,
+  "z1": 1536
+ },
+ "karte": {
+  "datei": "karte.jpg",
+  "x0": -2560,
+  "x1": 2560,
+  "z0": -2560,
+  "z1": 2560
+ },
+ "maske": {
+  "datei": "maske.jpg",
+  "x0": -2560,
+  "x1": 2560,
+  "z0": -2560,
+  "z1": 2560
+ },
+ "sonne": {
+  "azimut": 128,
+  "hoehe": 54
+ },
+ "sonne_herkunft": "frei gewählt wie src/karten/cinque.js (kein Luftbild, keine Schatten im Bild): klarer Sommertag Ende Juli gegen 11 Uhr, Gitter-Azimut 128°, Höhe 54°",
+ "aufloesung": {
+  "karte": 1.25,
+  "fein": 0.5,
+  "maske": 1.25
+ }
+}

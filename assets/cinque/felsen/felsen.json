@@ -1,0 +1,276 @@
+{
+ "tuerme": [
+  {
+   "schluessel": "grande",
+   "name": "Torre Grande",
+   "spitze": [
+    1523.56,
+    261.21,
+    -216.23
+   ],
+   "hoehe_m_ue_meer": 2361.2,
+   "dtm_gipfel": {
+    "x": 1523.8,
+    "z": -216.2,
+    "hoehe_m_ue_meer": 2361.7
+   },
+   "dreiecke": {
+    "nah": 116897,
+    "mittel": 34519,
+    "fern": 6588
+   },
+   "scheiben": 3093,
+   "landbar": 66
+  },
+  {
+   "schluessel": "seconda",
+   "name": "Torre Seconda",
+   "spitze": [
+    1547.6,
+    208.86,
+    -297.21
+   ],
+   "hoehe_m_ue_meer": 2308.9,
+   "dtm_gipfel": {
+    "x": 1542.2,
+    "z": -298.2,
+    "hoehe_m_ue_meer": 2308.6
+   },
+   "dreiecke": {
+    "nah": 27147,
+    "mittel": 7616,
+    "fern": 1588
+   },
+   "scheiben": 954,
+   "landbar": 6
+  },
+  {
+   "schluessel": "latina",
+   "name": "Torre Latina",
+   "spitze": [
+    1435.97,
+    194.15,
+    -307.9
+   ],
+   "hoehe_m_ue_meer": 2294.2,
+   "dtm_gipfel": {
+    "x": 1440.8,
+    "z": -309.8,
+    "hoehe_m_ue_meer": 2294.4
+   },
+   "dreiecke": {
+    "nah": 18310,
+    "mittel": 5682,
+    "fern": 1308
+   },
+   "scheiben": 667,
+   "landbar": 8
+  },
+  {
+   "schluessel": "quarta",
+   "name": "Torre Quarta",
+   "spitze": [
+    1483.43,
+    171.2,
+    -362.4
+   ],
+   "hoehe_m_ue_meer": 2271.2,
+   "dtm_gipfel": {
+    "x": 1483.2,
+    "z": -372.8,
+    "hoehe_m_ue_meer": 2269.7
+   },
+   "dreiecke": {
+    "nah": 24113,
+    "mittel": 6677,
+    "fern": 1514
+   },
+   "scheiben": 1103,
+   "landbar": 16
+  },
+  {
+   "schluessel": "inglese",
+   "name": "Torre Inglese",
+   "spitze": [
+    1446.21,
+    176.12,
+    -412.96
+   ],
+   "hoehe_m_ue_meer": 2276.1,
+   "dtm_gipfel": {
+    "x": 1447.8,
+    "z": -417.2,
+    "hoehe_m_ue_meer": 2269.2
+   },
+   "dreiecke": {
+    "nah": 22212,
+    "mittel": 6969,
+    "fern": 1570
+   },
+   "scheiben": 1030,
+   "landbar": 6
+  }
+ ],
+ "stufen": [
+  220,
+  900
+ ],
+ "netze": "felsen.glb: felsen_<schluessel>_<nah|mittel|fern>, Spielkoordinaten (x = E − 732600, y = H − 2100, z = 5154900 − N), Lage int16 je Netz (Mitte und Skala am Knoten), EXT_meshopt_compression; Nähte zwischen den Türmen beim Vereinfachen festgehalten (jede Stufe je Turm ohne Risse); je Netz zwei Teile: Scan (Material fels) und Schürze am Fuß (Material fels_schuerze, UV der Randkante); dreiecke zählt beide",
+ "uv": "v = 0 unten im Bild wie bildTextur: nicht spiegeln",
+ "bilder": {
+  "felsen_farbe": "Atlas 4096² aus der Scan-Textur (16384²), Inseln nach Form gepackt (68 % belegt), 10,2 px/m, Ränder für die Verkleinerungsstufen gefüllt; .bin = ASTC 8×8 mit allen Stufen",
+  "felsen_orm": "1024², R = Umgebungsverdeckung aus der Form (24 Strahlen je Texel, bis 6 m), G = Rauheit 1, B = Metall 0; .bin = ASTC 8×8",
+  "felsen_normal": "keins: die Stufe nah ist schon der volle Scan, feinere Form gibt es nicht"
+ },
+ "fuss": "Scan bei G + 0,4 m geschnitten (G = Boden ohne Türme); an den offenen Rändern nahe am Boden eine Schürze mit Auslauf: setzt die Fläche des Randdreiecks nach außen fort (mindestens 35° geneigt, höchstens 1,5 m waagrecht), bis sie 0,5 m unter dem Gelände des Spiels steckt, dann senkrecht 3 m tiefer (gemein.auslauf); Gelände darunter auf G abgesenkt (gelaende/aenderung_tuerme.tif). Ändert sich hoehe.bin unter den Türmen, glb_bauen.py und kollision.py neu laufen lassen",
+ "licht": "Das Farbbild trägt Licht und Schatten vom Aufnahmetag; das Spiel rechnet es je Ausrichtung heraus (licht_messen.py, Werte uFelsFit in src/karten/cinque_bau.js)",
+ "aufprall": "kollision.json: waagrechte Scheiben 0,25 m aus dem sichtbaren Netz (Stufe nah), Umriss auf 10 cm vereinfacht, ohne Löcher; landbar.json: flache Felsflächen ab 2 m²",
+ "einpassung": {
+  "drehung_grad": 2.04,
+  "massstab": 0.99828,
+  "hoehe_verschiebung_m": -51.4,
+  "rest_dsm_median_m": 0.36,
+  "rest_dsm_unter_1m": 0.747,
+  "formel": "E = cos(th)*s*(x-xm) - sin(th)*s*(y-ym) + tE; N = sin(th)*s*(x-xm) + cos(th)*s*(y-ym) + tN; H = s*(z-zm) + tH (EPSG:25832 = EPSG:32632 auf unter 1 mm)",
+  "quelle": "Scan per Drehung um die Senkrechte, Maßstab und Verschiebung ins PST-LiDAR (DSM erste Echos, 1 m) eingepasst"
+ },
+ "quelle": "Cinque Torri (Five Towers), Amerigo Corradetti, Sketchfab, CC BY 4.0; Lage und Boden: LiDAR MASE PST 2009/2010 (CC BY 4.0); Namen OpenStreetMap (ODbL)",
+ "luecken": {
+  "hinweis": "Tiefste freie gerade Bahn quer zur Linie zwischen zwei Gipfelpunkten (RAHMEN.json tuerme), 80 m lang, Mitte = punkt, Richtung = richtung (x, z), 1,5 m Abstand zu Felsscheiben und Gelände, Bäume nicht gezählt; t = Lage auf der Linie (0 = erster, 1 = zweiter Turm); breite_m auf dieser Höhe für die Drohne (r 0,155 m)",
+  "bahnen": [
+   {
+    "zwischen": [
+     "Torre Grande",
+     "Torre Romana"
+    ],
+    "frei": true,
+    "t": 0.7,
+    "punkt": [
+     1531.5,
+     165.8,
+     -276.9
+    ],
+    "ueber_grund": 10.5,
+    "richtung": [
+     1.0,
+     0.016
+    ],
+    "breite_m": 5.8
+   },
+   {
+    "zwischen": [
+     "Torre Grande",
+     "Torre Lusy"
+    ],
+    "frei": true,
+    "t": 0.45,
+    "punkt": [
+     1544.1,
+     165.6,
+     -273.2
+    ],
+    "ueber_grund": 18.0,
+    "richtung": [
+     0.938,
+     0.347
+    ],
+    "breite_m": 6.8
+   },
+   {
+    "zwischen": [
+     "Torre Romana",
+     "Torre del Barancio"
+    ],
+    "frei": true,
+    "t": 0.35,
+    "punkt": [
+     1537.5,
+     205.4,
+     -297.7
+    ],
+    "ueber_grund": 67.5,
+    "richtung": [
+     0.563,
+     0.827
+    ],
+    "breite_m": 3.8
+   },
+   {
+    "zwischen": [
+     "Torre Quarta Bassa",
+     "Torre Quarta Alta"
+    ],
+    "frei": true,
+    "t": 0.3,
+    "punkt": [
+     1488.2,
+     150.6,
+     -389.0
+    ],
+    "ueber_grund": 31.5,
+    "richtung": [
+     -0.687,
+     -0.726
+    ],
+    "breite_m": 6.3
+   },
+   {
+    "zwischen": [
+     "Torre Quarta Alta",
+     "Torre Latina"
+    ],
+    "frei": true,
+    "t": 0.65,
+    "punkt": [
+     1456.3,
+     148.1,
+     -342.8
+    ],
+    "ueber_grund": 9.0,
+    "richtung": [
+     -0.881,
+     -0.472
+    ],
+    "breite_m": 3.8
+   },
+   {
+    "zwischen": [
+     "Torre Romana",
+     "Torre Latina"
+    ],
+    "frei": true,
+    "t": 0.3,
+    "punkt": [
+     1506.3,
+     166.8,
+     -303.2
+    ],
+    "ueber_grund": 16.5,
+    "richtung": [
+     0.347,
+     -0.938
+    ],
+    "breite_m": 23.3
+   },
+   {
+    "zwischen": [
+     "Torre Inglese",
+     "Torre Quarta Bassa"
+    ],
+    "frei": true,
+    "t": 0.5,
+    "punkt": [
+     1472.7,
+     144.0,
+     -404.6
+    ],
+    "ueber_grund": 16.5,
+    "richtung": [
+     -0.409,
+     0.913
+    ],
+    "breite_m": 4.8
+   }
+  ]
+ }
+}

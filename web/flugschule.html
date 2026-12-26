@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Flugschule · DRIFT FPV</title>
+<link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="school.css"><link rel="icon" href="data:,">
+</head>
+<body class="school">
+<canvas id="view"></canvas><div class="vignette"></div>
+<div class="top">
+ <a class="brand" href="index.html" title="Zurück zum Freiflug"><svg viewBox="0 0 60 40" width="48" height="34" fill="currentColor"><path d="M16 3H56L48 15H11ZM9 19H38L30 30H4ZM3 33H21L16 39H0Z"/></svg>DRIFT <i>FPV</i></a>
+ <div id="phase" hidden></div>
+ <div class="row"><span id="signal">RC-N1 verbinden</span><button id="leave">Zum Freiflug</button><button id="stop" hidden>Pause <kbd>Esc</kbd></button></div>
+</div>
+<div id="loading">ÜBUNGSPLATZ WIRD GELADEN …</div>
+<section id="home" hidden>
+ <div class="over"><span>ACRO &nbsp; / &nbsp; MODE 2</span><em></em><span id="total"></span></div>
+ <h1>Flugschule</h1>
+ <div id="course"></div>
+ <p id="method">Erst zuschauen, dann selbst fliegen. Die Flugschule startet in Zeitlupe. Deine Freiflug-Einstellungen bleiben erhalten.</p>
+</section>
+<section id="lesson" hidden>
+ <div class="over" id="number"></div><h2 id="heading"></h2>
+ <p id="intro"></p>
+ <div class="target"><i></i><span id="goal"></span></div>
+ <div class="row"><button id="watch" disabled class="go">▶ &nbsp; Vormachen</button><button id="practice" disabled>Nachfliegen</button></div>
+ <label class="choice">Übungstempo <select id="tempo"><option value=".55">Zeitlupe · 55 %</option><option value="1">Echtzeit · 100 %</option></select></label>
+</section>
+<section id="cockpit" hidden>
+ <div id="targetbox"><div id="task"></div><strong id="objective"></strong><div id="track"><div></div></div></div>
+ <div id="tips"><span id="hint"></span><small id="footnote"></small></div>
+ <div class="readouts">
+  <div><small>Tempo</small><b id="vel"></b> km/h</div>
+  <div><small>Höhe</small><b id="height"></b> m</div>
+  <div><small>Steigen</small><b id="rise"></b> m/s</div>
+ </div>
+ <div id="angleBox">
+  <svg viewBox="-58 -64 116 118" id="profile">
+   <path d="M-55 0H55" stroke="#fff9" stroke-dasharray="4 4"/>
+   <g id="components" fill="none" stroke-width="2"><path id="vertical" stroke="#fff"/><path id="horizontal" stroke="#63efef"/></g>
+   <g id="attitude">
+    <path id="force" d="M0 -7V-46M-4 -40L0 -47L4 -40" fill="none" stroke="#d9ff43" stroke-width="3"/>
+    <path d="M-25 0H25M-24 0v-8M24 0v-8" stroke="#fff" stroke-width="4"/><path d="M-35 -9h22M13 -9h22" stroke="#fff" stroke-width="2"/>
+    <rect x="-12" y="-6" width="24" height="13" rx="3" fill="#fff"/><circle cx="11" cy="0" r="4" fill="#172427"/>
+   </g>
+  </svg>
+  <b id="degrees"></b><small id="axisLabel">Nase</small>
+ </div>
+ <div id="hands">
+  <div class="sticks">
+   <div><div class="gate"><i></i><span></span></div><b>Links</b><small id="left"></small></div>
+   <div><div class="gate"><i></i><span></span></div><b>Rechts</b><small id="right"></small></div>
+  </div>
+  <div class="legend" id="legend"></div>
+ </div>
+ <div id="cross"></div><div id="count"></div>
+ <div class="row" id="liveactions"><button id="again" disabled>Neu <kbd>R</kbd></button><button id="skip" disabled>Selbst fliegen</button></div>
+</section>
+<section id="result" class="overlay" hidden>
+ <div class="over" id="outcome"></div><h2 id="headline"></h2>
+ <p id="message"></p><div class="row"><button id="primary" disabled class="go"></button><button id="repeat" disabled>Noch mal zeigen</button><button id="retry" disabled>Neu fliegen</button><button id="back">Alle Übungen</button></div>
+</section>
+<script src="local.js"></script><script src="school.js"></script><script src="schulzeit.js"></script>
+</body></html>

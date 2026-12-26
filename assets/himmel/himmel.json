@@ -1,0 +1,25 @@
+{
+ "quelle": "kloofendal_48d_partly_cloudy_puresky (Poly Haven, CC0)",
+ "bild": {
+  "datei": "himmel.jpg",
+  "breite": 4096,
+  "hoehe": 2048
+ },
+ "umgebung": {
+  "datei": "umgebung.hdr",
+  "breite": 1024,
+  "hoehe": 512,
+  "sonne_geklemmt": true
+ },
+ "sonne": {
+  "u": 0.59514,
+  "v_von_oben": 0.23397,
+  "hoehe_grad": 47.89
+ },
+ "horizontfarbe_linear": [
+  0.5295,
+  0.5773,
+  0.6412
+ ],
+ "belichtung_jpg_zu_hdr": 0.9176
+}

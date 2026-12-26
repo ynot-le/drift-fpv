@@ -1,0 +1,158 @@
+{
+ "karte": "duisburg",
+ "name": "Duisburg-Nord",
+ "platz": 5,
+ "stand": "2026-12-24 Nachtbau, Baustein Rahmen/Gelaende/Boden",
+ "verbindlich": "crs, E0, N0, bezug_nhn, rechteck, fein, raster, umland_radius aendern sich nicht mehr. Lagen unter 'bauten' sind Naeherungen (OSM/DOM1, etwa +-5 m); massgeblich sind LoD2/DOM1 im jeweiligen Baustein.",
+ "crs": "EPSG:25832",
+ "E0": 345860.0,
+ "N0": 5705560.0,
+ "bezug_nhn": 26.8,
+ "formel": "x = E - E0 (Ost), z = N0 - N (Sued), y = NHN - bezug_nhn; Gitternord ohne Drehung, kein Massstab; Azimut im Spiel = Gitter-Azimut",
+ "meridiankonvergenz_grad": -1.737,
+ "konvergenz_hinweis": "wie Teufelsberg (-1,396): Spiel-Azimut = Gitter-Azimut = geografischer Azimut + 1,737 (Gitternord 1,74 Grad westlich von geografisch Nord); Massstab 0,99989 wird nicht ausgeglichen",
+ "ursprung": "Hochofen 5 (OSM-Umriss, Mitte), Gelaende dort NHN 26,6 bis 26,8 -> y ~ 0",
+ "rechteck": {
+  "x0": -1000,
+  "x1": 1000,
+  "z0": -1000,
+  "z1": 1000
+ },
+ "rechteck_hinweis": "fliegbar, Kartenrand; E 344860..346860, N 5704560..5706560; enthaelt den ganzen Park (OSM-Relation 9487766: E 344873..346855, N 5705253..5706209)",
+ "fein": {
+  "x0": -410,
+  "x1": 590,
+  "z0": -690,
+  "z1": 310
+ },
+ "fein_hinweis": "Luftbild 0,2 m, E 345450..346450, N 5705250..5706250: Hochoefen, Winderhitzer, Gasometer, Kraftzentrale, Moellerbunker, Sinterplatz, Alte Emscher im Kern",
+ "raster": {
+  "x0": -1024,
+  "x1": 1024,
+  "z0": -1024,
+  "z1": 1024
+ },
+ "raster_hinweis": "Gelaende (hoehe.bin 2049^2, 1 m), Baeume, Luftbild karte (0,5 m), Maske (1 m); E 344836..346884, N 5704536..5706584",
+ "umland_radius": 6000,
+ "umland_hinweis": "wie Teufelsberg: Hauptdurchgang bis 6 km um (0,0), Hintergrund dahinter (near 4000, far 30000)",
+ "decke_vorlaeufig": 233.0,
+ "decke_hinweis": "hoechster Punkt im Rechteck DOM1 NHN 109,66 (Kamin bei x 23,5 z 47,5) -> y 82,9; Decke = + 150 m. Endwert steht in karte.json",
+ "dateien": {
+  "dgm_spiel": "~/drift/roh/duisburg/gelaende/dgm_spiel.tif (Float32, 1 m, Zellmitten auf halben Metern wie DGM1, EPSG:25832, Werte = y im Spiel = NHN - 26,8; x/z -1500..1500; Wasserflaechen auf dem Spiegel)",
+  "dom_spiel": "~/drift/roh/duisburg/gelaende/dom_spiel.tif (wie dgm_spiel, aus DOM1 2025)",
+  "fertig": "~/drift/roh/duisburg/gelaende/FERTIG und ~/drift/roh/duisburg/boden/FERTIG",
+  "rohdaten": "~/drift/roh/duisburg/dgm1/, dom1/ (NRW 2025, 1-km-Kacheln E 343..348, N 5703..5708), osm/park.json (Overpass 23.12.2026, Bbox 51,4660..51,4950 N, 6,7605..6,8035 E, alle Elemente), dop/ (DOP10 2024)"
+ },
+ "bauten": {
+  "hochofen_5": {
+   "x": -0.1,
+   "z": -2.8,
+   "spitze_y": 59.0,
+   "quelle": "OSM-Umriss 42283548 (Mitte); Spitze DOM1 NHN 85,8 bei x -6,5 z -10,5; Aussichtsplattform"
+  },
+  "hochofen_2": {
+   "x": 71.8,
+   "z": -132.8,
+   "spitze_y": 63.0,
+   "quelle": "OSM 117595975 (Umriss x 36..112, z -171..-78); DOM1-Spitzen NHN 89,8 bei x 64,5 z -129,5 und 87,7 bei x 81,5 z -158,5"
+  },
+  "hochofen_1": {
+   "x": null,
+   "z": null,
+   "quelle": "in OSM nicht getrennt; Lage aus LoD2/DOM1 im Baustein Anlagen bestimmen"
+  },
+  "kamin_a": {
+   "x": 23.5,
+   "z": 47.5,
+   "spitze_y": 82.8,
+   "quelle": "DOM1 NHN 109,64, 81,4 m ueber Grund (an der Kraftzentrale)"
+  },
+  "kamin_b": {
+   "x": 111.5,
+   "z": -71.5,
+   "spitze_y": 82.1,
+   "quelle": "DOM1 NHN 108,91, 80,2 m ueber Grund (zwischen Hochofen 5 und Gasometer)"
+  },
+  "kamin_c": {
+   "x": 169.5,
+   "z": -220.5,
+   "spitze_y": 82.5,
+   "quelle": "DOM1 NHN 109,27, 80,6 m ueber Grund (bei Geblaesehalle/Schalthaus Ost)"
+  },
+  "gasometer": {
+   "x": 181.4,
+   "z": -85.1,
+   "quelle": "OSM 24949251 storage_tank (Umriss x 157..205, z -108..-60); kein Wasser im Spiel (nur von aussen)"
+  },
+  "kraftzentrale": {
+   "x": 69.7,
+   "z": 120.3,
+   "quelle": "OSM 24949249 (x 12..171, z 32..172), Hoehe 14 m"
+  },
+  "moellerbunker": {
+   "x": 39.5,
+   "z": -200.6,
+   "quelle": "OSM 24962237 (x -57..126, z -346..-81), Klettergarten; OSM-Punkte Klettergarten x -46 z -521 und x 5 z -467"
+  },
+  "giesshalle_kino": {
+   "x": 106.3,
+   "z": -142.8,
+   "quelle": "OSM 117851798 Giesshalle (Open-Air-Kino)"
+  },
+  "geblaesehalle": {
+   "x": 183.0,
+   "z": -157.7,
+   "quelle": "OSM 39821600"
+  },
+  "hauptschalthaus": {
+   "x": 180.9,
+   "z": 28.7,
+   "quelle": "OSM 30701776"
+  },
+  "schalthaus_ost": {
+   "x": 176.9,
+   "z": -230.7,
+   "quelle": "OSM 117595988"
+  },
+  "sinterplatz": {
+   "x": -194.3,
+   "z": -237.8,
+   "quelle": "OSM 117851809 (Park)"
+  },
+  "krokodil_kran": {
+   "x": -41.4,
+   "z": -95.4,
+   "quelle": "OSM 760118151 crane, 20 m"
+  },
+  "emscherhalle": {
+   "x": 414.8,
+   "z": -437.1,
+   "quelle": "OSM 29399453"
+  },
+  "haupteingang": {
+   "x": 254.8,
+   "z": -31.6,
+   "quelle": "OSM 13340121778"
+  },
+  "klaerbecken": {
+   "x": -96.1,
+   "z": -131.8,
+   "quelle": "OSM 39821471 natural=water"
+  },
+  "kuehlbecken": {
+   "x": 221.6,
+   "z": -123.6,
+   "quelle": "OSM 96843810 / 96843807 (x 215, z -167)"
+  },
+  "alte_emscher": {
+   "quelle": "OSM waterway=stream 44949437 u. a.; im Kern von x -294 z 137 (Sueden) nach x 27 z -445 (Norden), dann nach Osten bis x 698 z -576",
+   "spiegel": "in gelaende.json"
+  },
+  "schornstein_suedost": {
+   "x": 948.5,
+   "z": 670.5,
+   "spitze_y": 70.0,
+   "quelle": "DOM1 NHN 96,8 (68 m), Industrie ausserhalb des Parks, im Rechteck"
+  }
+ }
+}

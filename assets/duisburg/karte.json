@@ -1,0 +1,41 @@
+{
+ "name": "duisburg",
+ "bezug_nhn": 26.8,
+ "rechteck": {
+  "x0": -1000,
+  "x1": 1000,
+  "z0": -1000,
+  "z1": 1000
+ },
+ "fein": {
+  "x0": -410,
+  "x1": 590,
+  "z0": -690,
+  "z1": 310
+ },
+ "raster": {
+  "x0": -1024,
+  "x1": 1024,
+  "z0": -1024,
+  "z1": 1024
+ },
+ "sonne": {
+  "azimut": 127.8,
+  "hoehe": 47.0
+ },
+ "sonne_herkunft": "Schatten im Luftbild DOP10 2024 (Bildflug 14.05.2024): Schattenspitzen der drei 80-m-Kamine (Kopf aus DOM1, Massstab) ergeben die Hoehe 47,0 Grad (Kamine 47 / 48,25 / 47); auf der Sonnenbahn des Flugtags ist das 09:07 UTC. Gegenprobe Schattenrichtung (DOM1-Schatten gegen Bildhelligkeit, frei gesucht): Azimut Huettenwerk 128,1 und Meiderich 129,2",
+ "decke": 232.9,
+ "stile": [
+  "altbau",
+  "band",
+  "raster",
+  "rathaus"
+ ],
+ "quellen": [
+  "Geobasis NRW: DGM1 2025 (Gelaende, Wasserspiegel), dl-de/zero-2-0",
+  "Geobasis NRW: DOM1 2025 (Kronen und Bauten fuer Belagskarte und Sonnenstand), dl-de/zero-2-0",
+  "Geobasis NRW: DOP10 2024, Bildflug 14.05.2024 (Luftbild), dl-de/zero-2-0",
+  "OpenStreetMap-Mitwirkende (Wege, Belag, Becken, Alte Emscher), ODbL",
+  "Poly Haven: forest_leaves_04 (Waldboden aus der Naehe), CC0"
+ ]
+}

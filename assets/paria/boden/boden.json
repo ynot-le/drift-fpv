@@ -1,0 +1,33 @@
+{
+ "fein": {
+  "datei": "fein.jpg",
+  "x0": -1024,
+  "x1": 1024,
+  "z0": -2048,
+  "z1": 2048
+ },
+ "karte": {
+  "datei": "karte.jpg",
+  "x0": -3072,
+  "x1": 3072,
+  "z0": -3072,
+  "z1": 3072
+ },
+ "maske": {
+  "datei": "maske.jpg",
+  "x0": -3072,
+  "x1": 3072,
+  "z0": -3072,
+  "z1": 3072
+ },
+ "sonne": {
+  "azimut": 143.7,
+  "hoehe": 71.4
+ },
+ "sonne_herkunft": "aus dem Luftbild geschätzt (daten/paria/boden_sonne.py, Schatten und Schattierung gegen das Gelände): Arizona-Bildflug 15.07.2023, 11:46 MST, wahrer Azimut 143,2°, Gitter-Azimut 143,7° (Gitter = wahr + 0,52°), Höhe 71,4°. Der Utah-Bildflug (Slot und Kessel) zeigt 05.09.2021, 09:34 MST, Gitter-Azimut 117,6°, Höhe 40,5°; seine Schatten sind im Bodenbild entfernt. Gewählt die hohe Arizona-Sonne: sie steht fast in Richtung der Slot-Achse (rund 144°) und lässt Licht in die Schlucht.",
+ "aufloesung": {
+  "fein": 0.5,
+  "karte": 1.5,
+  "maske": 3.0
+ }
+}

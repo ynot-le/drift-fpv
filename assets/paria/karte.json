@@ -1,0 +1,43 @@
+{
+ "name": "paria",
+ "bezug_h": 1248,
+ "bezug": "NAVD88 (orthometrisch, wie USGS 3DEP)",
+ "epsg": 6341,
+ "ursprung": {
+  "E": 423000.0,
+  "N": 4095400.0
+ },
+ "konvergenz_grad": -0.5212,
+ "rechteck": {
+  "x0": -2900,
+  "x1": 2900,
+  "z0": -2900,
+  "z1": 2900
+ },
+ "fein": {
+  "x0": -1024,
+  "x1": 1024,
+  "z0": -2048,
+  "z1": 2048
+ },
+ "raster": {
+  "x0": -3072,
+  "x1": 3072,
+  "z0": -3072,
+  "z1": 3072
+ },
+ "sonne": {
+  "azimut": 143.7,
+  "hoehe": 71.4
+ },
+ "sonne_herkunft": "Hochsommer gegen Mittag, damit Licht bis in die Schlucht fällt: 15.07.2023 11:46 MST, die Zeit des Arizona-Bildflugs (NAIP 2023), die daten/paria/boden_sonne.py aus dem Luftbild schätzt. Sonnenbahn nach den NOAA-Formeln am Ursprung (37,00160° N, 111,86541° W): wahrer Azimut 143,2°, Höhe 71,4°; Gitter-Azimut = wahr + 0,52° (Meridiankonvergenz). Geht im Spiel der Sonne aus boden.json vor.",
+ "decke": 630,
+ "decke_herkunft": "höchster Punkt im Kartengebiet y 470,06 (x −1502, z 2664) + 150 m, auf 10 m aufgerundet",
+ "stile": [],
+ "quellen": [
+  "USGS 3DEP 1 m: UT_StatewideKane_2020_A20 (Lidar UT_KaneCo_2019, QL2) und AZ_CentralCoconino_B22 (Lidar AZ_CenCoconino_1_B22, QL1), gemeinfrei; Naht überblendet, Buckskin-Slot ausgeräumt und verbreitert (daten/paria/gelaende_*.py)",
+  "USDA NAIP über den NAIP-Dienst der USGS (Arizona 2023 0,3 m, Utah 2021 0,6 m), gemeinfrei, Nennung erbeten (USDA FPAC-BC APFO)",
+  "OpenStreetMap-Mitwirkende (ODbL): Wasserläufe Paria River und Buckskin Gulch (Mittellinien), Landesgrenze Utah/Arizona",
+  "Poly Haven: Felsbild für Wände und Boden aus der Nähe (daten/paria/felswand.py), CC0"
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "fernsehturm": {
+  "x": 11481.1,
+  "y": -5.37,
+  "z": -2406.2,
+  "fuss_nhn": 34.63,
+  "y_ohne_kruemmung": 4.03,
+  "kruemmung_m": 9.4,
+  "hinweis": "Mit fernsehturm() aus src/berlin.js bauen (368 m über dem Fuß), Fuß bei (x, y, z). y enthält die Erdkrümmung wie alle fern-Dateien. Im Hintergrund-Durchgang zeichnen."
+ },
+ "kreis": {
+  "mitte": [
+   0,
+   0
+  ],
+  "radius": 6000,
+  "innen": "umland.glb, nah.glb (Hauptdurchgang, near 0,2, far 7500)",
+  "aussen": "skyline.glb und Fernsehturm (Hintergrund-Durchgang, near 4000, far 30000, danach Tiefe löschen)"
+ },
+ "rechtecke": {
+  "umland": {
+   "datei": "umland.bin",
+   "x0": -4096,
+   "x1": 4096,
+   "z0": -4096,
+   "z1": 4096,
+   "meter_je_bildpunkt": 2
+  },
+  "weit": {
+   "datei": "weit.bin",
+   "x0": -20480,
+   "x1": 20480,
+   "z0": -20480,
+   "z1": 20480,
+   "meter_je_bildpunkt": 20
+  }
+ },
+ "uv": "Luftbilder: u = (x - x0) / (x1 - x0), v = (z - z0) / (z1 - z0) aus der Weltlage, erste Bildzeile = z0 (Norden), Textur ohne flipY (bodenMaterial im Spiel). umland.glb trägt seit Fassung 2 kein TEXCOORD_0 mehr (war = x, z, doppelt); skyline boden_fern behält es. Rechteck je Node: extras.boden (\"umland\" | \"weit\").",
+ "fenster": {
+  "datei": "nah.glb (eingebettetes PNG 256 x 256, baseColorTexture des Materials \"nah\", Wiederholung u/v, Mipmaps)",
+  "kachel_m": [
+   7.2,
+   6.4
+  ],
+  "uv": "TEXCOORD_0 der Wände: u = Lage entlang der Wand / 7,2 m, v = Höhe über dem Gebäudefuß / 6,4 m (2 Fensterachsen x 2 Geschosse je Kachel); Dächer, Wahrzeichen und Waldkanten: (0,02 / 0,02) = weißes Feld",
+  "farbe": "Bild x COLOR_0 (glTF-Standard, Wand- bzw. Dachfarbe linear)",
+  "spiel": "gebaeudeAnziehen nimmt nah.glb als Objekt: map aus dem GLB, keine Änderung im Spielcode nötig"
+ },
+ "umland_aufbau": {
+  "boden": "DGM1 (am Rasterrand gleich hoehe.bin)",
+  "kronenteppich": "Waldmaske DOM1 - DGM1 > 8 m außerhalb des Baumrings (Chebyshev > 1400 m, ring.json der Rolle Wald), Kronenhöhe 14-28 m, oben eben",
+  "waldkante": "senkrechte Kanten des Teppichs als nah.glb waldkante_<sektor> (Farbe je Ecke)",
+  "haeuser": "nah.glb stadt_<sektor>: Stadtblöcke und Siedlungshäuser auf dem DGM"
+ },
+ "farbe": "COLOR_0 (nah.glb, skyline.glb) = Albedo, linear (glTF), Dächer aus dem Luftbild, Wände aus einer Palette. Normalen Int8 (KHR_mesh_quantization).",
+ "erdkruemmung": {
+  "formel": "y = NHN - 30,6 - (x^2 + z^2) * k",
+  "k": 6.827813530058076e-08,
+  "refraktion": 0.13,
+  "erdradius_m": 6371000,
+  "beispiel_m": {
+   "1 km": 0.068,
+   "6 km": 2.46,
+   "11,7 km (Fernsehturm)": 9.4,
+   "20 km": 27.31
+  }
+ },
+ "dunst": {
+  "vorschlag_uDunst": [
+   5.8e-05,
+   420,
+   52000
+  ],
+  "alternative_berlinluft": [
+   0.000105,
+   420,
+   30000
+  ],
+  "hinweis": "Der Kern setzt in gelaendeKarteBauen schon uDunst = (0,000058; 420; 52000): vom Radomturm (y 142) aus liegt der Fernsehturm bei etwa 36 % Dunst, der Boden in 20 km bei etwa 64 %. Das passt zu den fern-Dateien und wird hier empfohlen. Mit Berlins Dichte (0,000105) und z = 30 km wären es etwa 56 % bzw. 86 % (dunstiger Sommertag). Berlins z = 2600 nicht übernehmen: dann verschwindet alles hinter ~4 km."
+ },
+ "wahrzeichen": {
+  "funkturm": {
+   "x": 2543.5,
+   "y": 22.073788372100097,
+   "z": -851.4000000003725,
+   "boden_nhn": 53.165
+  },
+  "grunewaldturm": {
+   "x": -3066.806314136018,
+   "y": 45.98612565484736,
+   "z": 1994.81369608175,
+   "boden_nhn": 77.5
+  },
+  "olympiastadion": {
+   "x": -62.0,
+   "z": -1958.0
+  }
+ },
+ "dreiecke": {
+  "umland": 104286,
+  "nah": 192940,
+  "skyline_gebaeude": 82751,
+  "skyline_boden": 18000
+ },
+ "meshes": {
+  "umland": [
+   "umland_umland_00",
+   "umland_umland_01",
+   "umland_umland_02",
+   "umland_umland_03",
+   "umland_umland_04",
+   "umland_umland_05",
+   "umland_umland_06",
+   "umland_umland_07",
+   "umland_umland_08",
+   "umland_umland_09",
+   "umland_umland_10",
+   "umland_umland_11",
+   "umland_umland_12",
+   "umland_umland_13",
+   "umland_umland_14",
+   "umland_umland_15",
+   "umland_weit_00",
+   "umland_weit_01",
+   "umland_weit_02",
+   "umland_weit_03",
+   "umland_weit_04",
+   "umland_weit_05",
+   "umland_weit_06",
+   "umland_weit_07",
+   "umland_weit_08",
+   "umland_weit_09",
+   "umland_weit_10",
+   "umland_weit_11",
+   "umland_weit_12",
+   "umland_weit_13",
+   "umland_weit_14",
+   "umland_weit_15"
+  ],
+  "nah": [
+   "hoch_0",
+   "hoch_1",
+   "hoch_2",
+   "hoch_3",
+   "hoch_4",
+   "hoch_5",
+   "hoch_6",
+   "hoch_7",
+   "stadt_0",
+   "stadt_1",
+   "stadt_2",
+   "stadt_3",
+   "stadt_4",
+   "stadt_5",
+   "stadt_6",
+   "stadt_7",
+   "wahrzeichen_funkturm",
+   "wahrzeichen_grunewaldturm",
+   "wahrzeichen_olympiastadion",
+   "waldkante_0",
+   "waldkante_1",
+   "waldkante_2",
+   "waldkante_3",
+   "waldkante_4",
+   "waldkante_5",
+   "waldkante_6",
+   "waldkante_7"
+  ],
+  "skyline": [
+   "boden_fern_0",
+   "boden_fern_1",
+   "boden_fern_2",
+   "boden_fern_3",
+   "boden_fern_4",
+   "boden_fern_5",
+   "boden_fern_6",
+   "boden_fern_7",
+   "skyline_0_0",
+   "skyline_0_1",
+   "skyline_0_2",
+   "skyline_1_0",
+   "skyline_1_1",
+   "skyline_1_2",
+   "skyline_2_0",
+   "skyline_2_1",
+   "skyline_2_2"
+  ]
+ },
+ "bytes": {
+  "umland.glb": 1696248,
+  "umland.bin": 5592488,
+  "weit.bin": 1398184,
+  "nah.glb": 10445452,
+  "skyline.glb": 3912496
+ },
+ "quellen": [
+  "Geoportal Berlin: DOM1 und DGM1 (Laser 11/12 2025, je 42 Kacheln à 2 km), LoD2 (Stand 03/2026), TrueDOP Sommer 2025 (WMS truedop_2025_sommer) – Datenlizenz Deutschland Zero 2.0 (dl-de/zero-2-0)",
+  "OpenStreetMap (ODbL 1.0): Grundriss, Höhe (55 m) und Plattformhöhe (36 m) des Grunewaldturms (Weg 23722446)",
+  "RTIN-Verfahren nach mapbox/martini (ISC-Lizenz, (c) 2019 Mapbox), in C nachgebaut (tools/fern/rtin.c)"
+ ],
+ "nicht_echt": [
+  "Funkturm: eigenes Modell nach Maßen (147 m, Restaurant 51,5–58,5 m, Plattform 124 m, Antenne), Gitterstäbe vereinfacht",
+  "Grunewaldturm: Turm nach OSM-Angaben nachgebaut (LoD2 enthält nur 17–19 m hohe Teile), Form vereinfacht",
+  "Luftbild außerhalb Berlins (weit.bin, 58 % der Fläche): kein Bild, Farbe aus der Umgebung aufgefüllt; weit.bin nur 20 m je Bildpunkt",
+  "Umland: Wald jenseits des Baumrings als ebener Kronenteppich mit senkrechter Kante (Kronenhöhe je Gegend gemittelt, Wege unter ~20 m und Lichtungen unter 1 ha geschlossen), keine Einzelbäume",
+  "Häuser im Umland: Klötze aus Grundriss und Traufhöhe, Walmdach als Pyramide, Wandfarbe (Putz oder Klinker) je Haus zufällig, Fenster als ein wiederholtes Bild; Skyline: Grundriss und Traufhöhe, Innenhöfe geschlossen, Wandfarben aus einer Palette"
+ ]
+}

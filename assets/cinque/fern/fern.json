@@ -1,0 +1,270 @@
+{
+ "kreis": {
+  "mitte": [
+   0,
+   0
+  ],
+  "radius": 8000,
+  "innen": "umland.glb, nah.glb (Hauptdurchgang, near 0.2, far 12000)",
+  "aussen": "skyline.glb (Hintergrund-Durchgang, near 1500, far 50000, danach Tiefe löschen)",
+  "naht": "umland.glb reicht bis knapp über den Kreis, der ferne Boden beginnt 300–900 m davor (das Umland zeichnet darüber): keine Lücke"
+ },
+ "rechtecke": {
+  "umland": {
+   "datei": "umland.bin",
+   "x0": -8192,
+   "x1": 8192,
+   "z0": -8192,
+   "z1": 8192,
+   "meter_je_bildpunkt": 4
+  },
+  "weit": {
+   "datei": "weit.bin",
+   "x0": -40960,
+   "x1": 40960,
+   "z0": -40960,
+   "z1": 40960,
+   "meter_je_bildpunkt": 20
+  }
+ },
+ "uv": "Bilder: u = (x - x0) / (x1 - x0), v = (z - z0) / (z1 - z0) aus der Weltlage, erste Bildzeile = z0 (Norden), Textur ohne flipY (bodenMaterial). Kein TEXCOORD_0. umland.glb: umland.bin, außerhalb weit.bin; skyline boden_fern_*: weit.bin (extras.boden = \"weit\").",
+ "glb": "Lage int16 je Netz, Mitte und gleichmäßige Skala am Knoten (KHR_mesh_quantization), Normalen int8, Farbe uint8, alle Ströme EXT_meshopt_compression (fern_packen.py, wie felsen.glb; glbLaden mit MeshoptDecoder). Wer die Lage aus geometry.attributes.position liest, muss matrixWorld anwenden.",
+ "bilder": {
+  "quelle": "Sentinel-2 L2A S2A_32TQS_20230811 (Westrand S2A_32TPS_20230811, Wolken aus S2A_32TQS_20230821)",
+  "aufbereitung": "Rückstrahlung (L2A, Sen2Cor mit Geländeentzerrung), Schlagschatten aufgehellt, Farbe so vorverzerrt, dass bodenMaterial die gemessene Albedo zeigt",
+  "pruefung": {
+   "weit": {
+    "hell_median": 0.998,
+    "hell_p10_p90": [
+     0.945,
+     1.038
+    ],
+    "farbe_median": 0.026
+   },
+   "umland": {
+    "hell_median": 0.999,
+    "hell_p10_p90": [
+     0.962,
+     1.027
+    ],
+    "farbe_median": 0.017
+   }
+  }
+ },
+ "umland_aufbau": {
+  "boden": "dgm_umland 5 m (Baustein Gelände), am Rasterrand genau hoehe.bin (dgm_spiel jeder zweite Punkt), Übergang 40 m",
+  "kronenteppich": "wald/ring.npz (Baustein Bäume: CHM 2021 Cortina, nDSM PST 2009/2010), ohne Messung ESA WorldCover Wald × 13 m; 20 m weich, × 0,9; wächst 200–700 m außerhalb des Rasters an (davor der Baumring)",
+  "baumring": "baumring.json (fern_baumring.py): Einzelbäume bis 650 m hinter dem Rasterrand, voll dicht bis 200 m, Dichte aus ring.npz bzw. WorldCover, Fuß auf umland.glb",
+  "netz": "RTIN 4 m, Fehler 0.00331 × Abstand zum fliegbaren Rechteck (mindestens 0,25 m), senkrecht zur Fläche; Randstreifen 8 m am Rasterrand (zur Mitte gewandt)",
+  "haeuser": "nah.glb: Umrisse Regione del Veneto als Klötze mit Satteldach auf dem Umland-Netz"
+ },
+ "farbe": "COLOR_0 = Albedo linear (glTF). Häuser: Wand/Dach aus Paletten; boden_fern: Albedo des weiten Bilds (nur Ersatz, wenn weit.bin fehlt). Normalen Int8 (KHR_mesh_quantization).",
+ "erdkruemmung": {
+  "formel": "y = H - 2100 - (x^2 + z^2) * k * rampe, rampe = 0 am Rasterrand (Chebyshev 2560), voll ab 600 m dahinter (smoothstep)",
+  "k": 6.827813530058076e-08,
+  "refraktion": 0.13,
+  "erdradius_m": 6371000,
+  "beispiel_m": {
+   "4 km": 1.09,
+   "8 km": 4.37,
+   "20 km": 27.3,
+   "44 km": 132.2
+  }
+ },
+ "dunst": {
+  "vorschlag_uDunst": [
+   2.5e-05,
+   2000,
+   42000
+  ],
+  "hinweis": "Klare Bergluft: Dichte 0,000025 je m auf 2100 m (Spiel-y 0), nach oben dünner (Skalenhöhe 2000 m), ab rund 30 km Übergang in den Horizont (z = 42000). Vom Rifugio Cinque Torri aus: Gipfel in 15–20 km leicht bläulich (siehe gipfel.*.dunst_vom_rifugio), der Rand in 44 km fast ganz im Himmel.",
+  "beispiele_vom_rifugio": {
+   "2 km waagrecht": 0.05,
+   "6 km waagrecht": 0.14,
+   "10 km waagrecht": 0.22,
+   "15 km waagrecht": 0.31,
+   "20 km waagrecht": 0.4,
+   "30 km waagrecht": 0.6,
+   "44 km waagrecht": 0.9
+  }
+ },
+ "gipfel": {
+  "Tofana di Rozes": {
+   "x": 1342,
+   "z": -3358,
+   "y": 1123.3,
+   "hoehe_m": 3224,
+   "hoehe_soll_m": 3225,
+   "entfernung_km": 3.6,
+   "dunst_vom_rifugio": 0.06
+  },
+  "Tofana di Mezzo": {
+   "x": 2396,
+   "z": -4936,
+   "y": 1141.7,
+   "hoehe_m": 3244,
+   "hoehe_soll_m": 3244,
+   "entfernung_km": 5.5,
+   "dunst_vom_rifugio": 0.09
+  },
+  "Lagazuoi di Mezzo": {
+   "x": -1239,
+   "z": -3140,
+   "y": 692.4,
+   "hoehe_m": 2793,
+   "hoehe_soll_m": 2774,
+   "entfernung_km": 3.4,
+   "dunst_vom_rifugio": 0.09
+  },
+  "Averau": {
+   "x": 428,
+   "z": 758,
+   "y": 545.8,
+   "hoehe_m": 2646,
+   "hoehe_soll_m": 2649,
+   "entfernung_km": 0.9,
+   "dunst_vom_rifugio": 0.04
+  },
+  "Nuvolau": {
+   "x": 1519,
+   "z": 1802,
+   "y": 493.2,
+   "hoehe_m": 2593,
+   "hoehe_soll_m": 2575,
+   "entfernung_km": 2.4,
+   "dunst_vom_rifugio": 0.04
+  },
+  "Croda da Lago": {
+   "x": 5214,
+   "z": 2950,
+   "y": 608.1,
+   "hoehe_m": 2711,
+   "hoehe_soll_m": 2701,
+   "entfernung_km": 6.0,
+   "dunst_vom_rifugio": 0.1
+  },
+  "Sorapiss": {
+   "x": 13784,
+   "z": -524,
+   "y": 1077.3,
+   "hoehe_m": 3190,
+   "hoehe_soll_m": 3205,
+   "entfernung_km": 13.8,
+   "dunst_vom_rifugio": 0.21
+  },
+  "Cristallo": {
+   "x": 12641,
+   "z": -8070,
+   "y": 1105.6,
+   "hoehe_m": 3221,
+   "hoehe_soll_m": 3221,
+   "entfernung_km": 15.0,
+   "dunst_vom_rifugio": 0.23
+  },
+  "Antelao": {
+   "x": 17893,
+   "z": 5479,
+   "y": 1135.0,
+   "hoehe_m": 3259,
+   "hoehe_soll_m": 3264,
+   "entfernung_km": 18.7,
+   "dunst_vom_rifugio": 0.28
+  },
+  "Pelmo": {
+   "x": 8281,
+   "z": 9409,
+   "y": 1056.9,
+   "hoehe_m": 3168,
+   "hoehe_soll_m": 3168,
+   "entfernung_km": 12.5,
+   "dunst_vom_rifugio": 0.2
+  },
+  "Civetta": {
+   "x": 2199,
+   "z": 14087,
+   "y": 1101.0,
+   "hoehe_m": 3215,
+   "hoehe_soll_m": 3220,
+   "entfernung_km": 14.3,
+   "dunst_vom_rifugio": 0.24
+  },
+  "Marmolada (Punta Penia)": {
+   "x": -13560,
+   "z": 8617,
+   "y": 1224.6,
+   "hoehe_m": 3342,
+   "hoehe_soll_m": 3343,
+   "entfernung_km": 16.1,
+   "dunst_vom_rifugio": 0.29
+  },
+  "Sella (Piz Boè)": {
+   "x": -15623,
+   "z": 417,
+   "y": 1032.7,
+   "hoehe_m": 3149,
+   "hoehe_soll_m": 3152,
+   "entfernung_km": 15.6,
+   "dunst_vom_rifugio": 0.29
+  },
+  "Croda Rossa d'Ampezzo": {
+   "x": 8003,
+   "z": -14493,
+   "y": 1024.9,
+   "hoehe_m": 3144,
+   "hoehe_soll_m": 3146,
+   "entfernung_km": 16.6,
+   "dunst_vom_rifugio": 0.27
+  },
+  "Tre Cime di Lavaredo": {
+   "x": 19832,
+   "z": -13190,
+   "y": 817.2,
+   "hoehe_m": 2956,
+   "hoehe_soll_m": 2999,
+   "entfernung_km": 23.8,
+   "dunst_vom_rifugio": 0.39
+  },
+  "Col di Lana": {
+   "x": -5512,
+   "z": 1414,
+   "y": 358.2,
+   "hoehe_m": 2460,
+   "hoehe_soll_m": 2462,
+   "entfernung_km": 5.7,
+   "dunst_vom_rifugio": 0.15
+  }
+ },
+ "dreiecke": {
+  "umland": 296630,
+  "nah": 33488,
+  "skyline_boden": 204784,
+  "skyline_haeuser": 70870
+ },
+ "netze": {
+  "umland": 16,
+  "skyline": 23
+ },
+ "bytes": {
+  "umland.glb": 1434932,
+  "umland.bin": 5592488,
+  "weit.bin": 5592488,
+  "nah.glb": 335380,
+  "skyline.glb": 1925868
+ },
+ "quellen": [
+  "Sentinel-2 L2A (Copernicus, ESA; Earth Search / AWS Open Data, Bedingungen: frei, vollständig und offen): S2A_32TQS_20230811_0_L2A, S2A_32TPS_20230811_0_L2A, S2A_32TQS_20230821_0_L2A",
+  "TINITALY 1.1 (INGV, CC BY 4.0): Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1). Istituto Nazionale di Geofisica e Vulcanologia (INGV). https://doi.org/10.13127/tinitaly/1.1",
+  "Copernicus DEM GLO-30: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "ESA WorldCover 10 m 2021 v200 (© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, CC BY 4.0)",
+  "Regione del Veneto: Edifici (Carta Tecnica Regionale / DBT, IODL 2.0), WFS idt2.regione.veneto.it, Abfrage 23.12.2026",
+  "Baustein Gelände: dgm_umland, dgm_spiel (MASE/PST LiDAR CC BY 4.0, Regione del Veneto DTM 5 m IODL 2.0, TINITALY CC BY 4.0)",
+  "Baustein Bäume: wald/ring.npz (CHM 2021 Cortina, Regione del Veneto IODL 2.0; nDSM MASE/PST 2009/2010 CC BY 4.0)",
+  "RTIN-Verfahren nach mapbox/martini (ISC-Lizenz, (c) 2019 Mapbox), in C nachgebaut (tools/fern/rtin.c)"
+ ],
+ "nicht_echt": [
+  "Häuser außerhalb des Rasters: Grundriss echt (Rechteck darum), Höhe nach der Grundfläche geschätzt, Satteldach 25°, Wand- und Dachfarben aus einer Palette",
+  "Wald außerhalb des Rasters: bis 650 m Einzelbäume des Baumrings (Arten und Höhen vom Rasterrand gespiegelt, Lage zufällig nach der Deckung), dahinter weicher Kronenteppich; wo der Teppich keine Messung hat, Höhe 13 m angenommen; ferner Boden: Wald +14 m",
+  "Bilder entschattet und farblich vorverzerrt (Spielsonne statt Aufnahmesonne); Wolkenlücken aus einem Bild zehn Tage später",
+  "Gipfellagen in fern.json: Näherung, auf den höchsten Punkt des Höhenmodells im Umkreis 700 m gesetzt (nur zur Orientierung)"
+ ]
+}

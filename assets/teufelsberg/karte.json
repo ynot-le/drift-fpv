@@ -1,0 +1,46 @@
+{
+ "name": "teufelsberg",
+ "bezug_nhn": 30.6,
+ "rechteck": {
+  "x0": -900,
+  "x1": 900,
+  "z0": -950,
+  "z1": 950
+ },
+ "fein": {
+  "x0": -370,
+  "x1": 630,
+  "z0": -700,
+  "z1": 300
+ },
+ "raster": {
+  "x0": -1024,
+  "x1": 1024,
+  "z0": -1024,
+  "z1": 1024
+ },
+ "sonne": {
+  "azimut": 144.5,
+  "hoehe": 47.5
+ },
+ "decke": 292.0,
+ "quellen": [
+  "Geoportal Berlin: DGM1 Laser 11/12 2025 (Gelaende), dl-de/zero-2-0",
+  "Geoportal Berlin: TrueDOP Sommer 2025, 20 cm, Bildflug 11./12.08.2025 (Luftbild), dl-de/zero-2-0",
+  "Geoportal Berlin: ALKIS tatsaechliche Nutzung (Teufelssee, Wald, Siedlung), dl-de/zero-2-0",
+  "Geoportal Berlin: DOM1 Laser 11/12 2025 (Kronen fuer die Belagskarte, Schatten fuer den Sonnenstand), dl-de/zero-2-0",
+  "Geoportal Berlin: bDOM Bildflug Maerz 2026 (nur Wasserspiegel des Teufelssees), dl-de/zero-2-0",
+  "OpenStreetMap-Mitwirkende (Wege und Belag), ODbL"
+ ],
+ "stile": [
+  "station_beton",
+  "station_blech",
+  "station_putz",
+  "station_skelett",
+  "station_wandbild",
+  "band",
+  "raster",
+  "rathaus"
+ ],
+ "sonne_herkunft": "Schatten im Luftbild 2025: Gebaeudeschatten der Station entlang der Sonnenbahn vom 11.08.2025 (09:32 UTC) und Schattenspitze des Radomturms"
+}

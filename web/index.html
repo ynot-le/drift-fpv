@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>DRIFT FPV · Flugsimulator</title><link rel="stylesheet" href="ui.css">
+<link rel="icon" href="data:,">
+</head>
+<body data-state="menu">
+<canvas id="view"></canvas>
+<div class="vignette"></div>
+<header>
+ <div class="brand"><svg viewBox="0 0 60 40" width="48" height="34" fill="currentColor"><path d="M16 3H56L48 15H11ZM9 19H38L30 30H4ZM3 33H21L16 39H0Z"/></svg>DRIFT <i>FPV</i></div>
+ <div class="ops">
+ <button id="input" title="Eingabe prüfen"><span class="bars"><b></b><b></b><b></b><b></b></span><span id="source">Kein RC-Signal</span></button>
+ <button id="settings" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>Setup</span></button>
+ <button id="fs" title="Vollbild · F" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+ </div>
+</header>
+<div id="loading">FLUGWELT WIRD GELADEN …</div>
+<main id="menu" hidden>
+ <div class="over"><span id="index">04 / 04</span><em></em><span id="region" hidden></span><select id="launch" aria-label="Startpunkt"><option>Karl-Heine-Straße</option><option>Spinnereistraße</option><option>Gießerstraße</option></select></div>
+ <h1 id="title">Berlin</h1>
+ <p id="detail"></p>
+ <nav id="spots" aria-label="Fluggebiet">
+  <button data-id="3" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2v5M10.8 13 10 21m3.2-8 .8 8M6 22h12M9 10h6"/><circle cx="12" cy="10" r="3.1"/></svg>Berlin</button>
+  <button data-id="2" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6.5 11a5.5 5.5 0 0 1 11 0ZM9 11v6m6-6v6M5 17h14v4H5ZM12 5.5V3M2 21h20"/></svg>Teufelsberg</button>
+  <button data-id="0" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 21l3-9 2 3 2-8 2 6 2-4 2 5 1-3 2 10"/></svg>Cinque Torri</button>
+  <button data-id="5" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9h3v12M10 21V5h3v16M16 21v-8h3v8M5 6l1.5-3L8 6"/></svg>Duisburg</button>
+  <button data-id="6" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 4h5l1 6-2 5 3 6M22 4h-5l-2 5 2 6-3 6M9 21h5"/></svg>Paria</button>
+  <button data-id="4" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 21V4h15v11H4M5 5h4v4H5zm9 0h4v4h-4zM9 10h5v4H9z" /></svg>Parcours</button>
+  <button data-id="1" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3 3 12h3l-5 7h16l-5-7h3ZM9 19v3M16 7l5 8h-2l3 4h-3"/></svg>Wald</button>
+ </nav>
+ <div id="courseChoice" hidden>
+  <select id="racing" aria-label="Parcoursmodus"><option value="race">Zeitflug · 100 %</option><option value="learn">Training · 65 %</option></select>
+  <select id="chapter" hidden aria-label="Streckenabschnitt"></select>
+  <span id="bestTime"></span>
+ </div>
+ <div class="flyOptions">
+  <label class="picker"><span>Flugmodus</span><select id="profile"></select></label>
+  <label class="picker" id="linieWahl" hidden><span>Strecke</span><select id="linie" aria-label="Strecke"></select></label>
+  <label id="planned" hidden title="Vier zusätzliche Hochhäuser nach den Planungen am Alexanderplatz"><input id="skyline" type="checkbox" checked> Geplante Hochhäuser</label>
+  <button id="duellKnopf" hidden title="Duell mit zweitem iPhone oder dem Übungsgegner"><svg viewBox="0 0 24 24"><path d="M3 8h15m-4-4 4 4-4 4M21 16H6m4-4-4 4 4 4"/></svg>Duell</button>
+ </div>
+ <div class="row"><button id="start" disabled class="go"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg><span id="startLabel">Steuerung verbinden</span> <kbd>↵</kbd></button><a class="schoolLink" href="flugschule.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 9v8"/></svg>Flugschule</a><button id="buch" class="schoolLink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Flugbuch</span><small id="buchZeit"></small></button><button id="help">Steuerung <kbd>?</kbd></button></div>
+</main>
+<aside id="monitor">
+ <div class="over"><span id="belegungName">Mode 2</span><em></em><span id="hz">Kein Signal</span></div>
+ <div class="sticks">
+  <div><div class="gate"><span></span></div><b id="leftStick">Höhe · Drehen</b></div>
+  <div><div class="gate"><span></span></div><b id="rightStick">Flugrichtung</b></div>
+ </div>
+ <div id="dialInput"></div>
+ <div class="mode"><strong id="modeTitle"></strong><div id="modeTip"></div></div>
+</aside>
+<div id="flightButtons" hidden><button id="ansichtWechsel" aria-label="Ansicht wechseln"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button><button id="hold" aria-label="Pause">Ⅱ</button></div>
+<div id="race" hidden>
+ <div id="lap"><div><span id="gateCount"></span><strong id="lapTime"></strong></div><div class="raceBar"><i></i></div></div>
+ <div id="routeTip"><strong id="maneuver"></strong><small id="cue"></small></div>
+ <div id="bearing"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1 28 27 15 21 2 27Z"/></svg><span></span></div>
+</div>
+<div id="linieHud" hidden aria-live="off">
+ <div class="lkopf"><span id="linieName"></span><span id="linieRest"></span></div>
+ <div class="lwerte"><strong id="linieZeit">0:00,00</strong><b id="linieGeist"></b><span class="lfeld"><span id="linieAbw"></span><small>Abstand</small></span><span class="lfeld"><span id="linieTreue"></span><small>Treue</small></span></div>
+ <div class="lbalken"><i></i></div>
+ <div id="linieWarnung" hidden></div>
+</div>
+<div id="duellHud" hidden aria-live="off"></div>
+<section id="hud" hidden>
+ <div class="status"><span id="currentMode"></span><span id="time">00:00</span><span id="fps"></span><span id="cameraTilt"></span></div>
+ <div id="cross"></div><i id="drohnenRing" hidden></i><div id="warning"></div>
+ <div id="instruments"><div><strong id="speed">0</strong> km/h</div><div><strong id="alt">0</strong> m</div><div class="power"><span id="percent"></span><div><b></b></div></div></div>
+ <div id="shortcuts">R &nbsp;Neustart &nbsp; · &nbsp; V &nbsp;Ansicht &nbsp; · &nbsp; ESC &nbsp;Pause &amp; Modus</div>
+</section>
+<div id="hilfen" hidden aria-hidden="true">
+ <div id="bahn" hidden><i></i><i></i><i></i><i></i><i></i><i></i><div id="marke" hidden><span class="leit" hidden></span><svg viewBox="-22 -22 44 44"><circle r="16"/><path d="M-5.5-5.5 5.5 5.5M5.5-5.5-5.5 5.5"/></svg><b></b></div><b id="rand" hidden></b></div>
+ <div id="lage" hidden><div class="kugel"><div class="himmel"></div></div><svg class="zeiger" viewBox="-50 -50 100 100"><path d="M0-42l-5 9h10z"/></svg><svg class="rand" viewBox="-50 -50 100 100"><circle r="47"/><path d="M-30 0H-11l5 6M30 0H11l-5 6"/><circle class="mitte" r="1.6"/></svg><i class="ziel" hidden></i></div>
+ <div id="hebelLinks" class="hebel" hidden><svg class="pfeil" viewBox="-50 -50 100 100"><path d="M0 2V-33M-13-21 0-34 13-21"/></svg><i class="ring"></i><i class="ich"></i></div>
+ <div id="hebelRechts" class="hebel" hidden><svg class="pfeil" viewBox="-50 -50 100 100"><path d="M0 2V-33M-13-21 0-34 13-21"/></svg><i class="ring"></i><i class="ich"></i></div>
+ <div id="hebelSatz" hidden></div>
+</div>
+<div id="duellMarke" hidden aria-hidden="true"><i></i><b><span></span><em hidden></em></b><span class="sb" hidden><span></span></span></div>
+<div id="duellPfeil" hidden aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 1 28 27 15 21 2 27Z"/></svg><b><span></span><em hidden></em></b></div>
+<div id="duellCountdown" hidden aria-hidden="true"></div>
+<div id="duellMeldung" hidden role="status"></div>
+<div id="duellZiel" hidden aria-hidden="true"><svg viewBox="-20 -20 40 40"><circle r="10"/><circle class="punkt" r="1.4"/><path d="M0-18v5M0 13v5M-18 0h5M13 0h5"/></svg></div>
+<div id="duellTreffer" hidden aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M-14-14-7-7M14-14 7-7M-14 14-7 7M14 14 7 7"/></svg></div>
+<div id="duellGetroffen" hidden aria-hidden="true"></div>
+<div id="duellSchild" hidden><span>Schild</span><b></b><i><u></u></i></div>
+<div id="duellHitze" hidden><span>Hitze</span><b></b><i><u></u></i></div>
+<section class="overlay" id="pause" hidden>
+ <div class="over" id="reason"></div><h2 id="paused"></h2>
+ <div class="stats"><div><strong id="max"></strong>km/h max.</div><div><strong id="distance"></strong>Meter</div><div><strong id="duration"></strong>Flugzeit</div></div>
+ <p id="lehre" hidden></p>
+ <p id="bilanz" hidden></p>
+ <div id="lost" role="status">Steuerung verbinden, um weiterzufliegen</div>
+ <p id="runResult" hidden></p>
+ <div id="linieErgebnis" hidden><div class="medaille" hidden></div><div class="ltext"><strong></strong><span></span><small></small></div></div>
+ <div id="duellErgebnis" hidden><div class="over dArt"></div><strong class="dTitel"></strong><table><tbody></tbody></table><p class="dGetrennt" hidden></p><div class="row"><button id="duellRevanche" class="go">Revanche</button><button id="duellZurueck">Zur Lobby</button></div></div>
+ <div class="flugwahl"><label class="picker"><span>Flugmodus</span><select id="pauseProfile"></select></label><span class="imBild">Im Bild</span><button class="schalter" data-hilfe="horizont">Horizont</button><button class="schalter" data-hilfe="flugbahn">Flugbahn</button><button class="schalter" data-hilfe="hebel">Hebelhilfe</button></div>
+ <div class="row"><button class="go" id="resume" disabled>Weiterfliegen</button><button id="retryGate" disabled hidden>Ab letztem Tor üben</button><button id="rewind" disabled>3 s zurück <kbd>⌫</kbd></button><button id="restart" disabled>Neustart <kbd>R</kbd></button><button id="exit">Fluggebiet</button></div>
+ <button class="sub" id="adjust">Setup öffnen</button>
+</section>
+<dialog id="dialog">
+ <button id="close" aria-label="Schließen">✕</button>
+ <div class="over">Drift FPV &nbsp; / &nbsp; <span id="setupMode"></span></div>
+ <h2 id="paneltitle">Setup</h2>
+ <div id="setup">
+  <p id="setupHelp"></p>
+  <label class="choice">Ansicht im Flug<select id="ansicht"><option value="fpv">FPV · aus der Drohne</option><option value="verfolger">Verfolger · hinter der Drohne</option><option value="sicht">Sichtflug · vom Startpunkt</option></select></label>
+  <label class="choice">Stick-Belegung<select id="belegung"><option value="1">Mode 1 · links Nicken und Gieren</option><option value="2" selected>Mode 2 · links Gas und Gieren (Standard)</option><option value="3">Mode 3 · links Nicken und Rollen</option><option value="4">Mode 4 · links Gas und Rollen</option></select></label>
+  <div class="choice"><span>Umkehren</span><label><input id="umkehrSchub" type="checkbox"> Gas</label><label><input id="umkehrGieren" type="checkbox"> Gieren</label><label><input id="umkehrNicken" type="checkbox"> Nicken</label><label><input id="umkehrRollen" type="checkbox"> Rollen</label></div>
+  <p id="belegungHinweis" hidden></p>
+  <div id="duellSetup" hidden>
+   <label class="dial"><input id="duell" type="checkbox"> Duell mit zweitem iPhone</label>
+   <div id="duellMehr" hidden>
+    <label class="choice">Pilotenname<input id="pilot" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Dein Name"></label>
+    <label class="dial"><input id="autofeuer" type="checkbox"> Autofeuer</label>
+    <p id="duellHinweis">Beide iPhones mit WLAN an, nebeneinander oder im selben Netz. Die Verbindung läuft direkt, ohne Internet.</p>
+   </div>
+  </div>
+  <div id="controls"></div>
+  <label class="choice">Gaskurve<select id="throttle"><option value="spring">RC-N1 · Schwebeschub mittig</option><option value="linear">FPV · linearer Knüppelweg</option></select></label>
+  <p id="curve"></p>
+  <label class="dial"><input id="invertDial" type="checkbox"> Drehrichtung des Kamerarads umkehren</label>
+  <div class="choice"><label><input id="hudToggle" type="checkbox"> Flugdaten</label><label><input id="shadow" type="checkbox"> Schatten</label></div>
+  <div class="choice"><label><input data-hilfe="horizont" type="checkbox"> Künstlicher Horizont</label><label><input data-hilfe="flugbahn" type="checkbox"> Flugbahn</label><label><input data-hilfe="hebel" type="checkbox"> Hebelhilfe</label></div>
+  <label class="dial"><input id="sanftLanden" type="checkbox"> Sanft landen · ruhiges, aufrechtes Aufsetzen ist kein Absturz</label>
+  <div class="row"><button id="reset">Standardwerte</button><button id="save" class="go">Fertig</button></div>
+ </div>
+ <div id="guide" hidden>
+  <p id="connection">Die Mini 3 bleibt aus. Schließe die RC-N1 unten mit einem USB-Datenkabel an den Mac an und schalte die Fernsteuerung ein.</p>
+  <div class="live"><div id="accessory"></div><span id="testSignal"></span><div id="values"></div></div>
+  <table>
+   <tr><th id="belegungKopf">Mode 2</th><th>Funktion</th></tr>
+   <tr><td>Links ↑ ↓</td><td id="kanal1">Schub</td></tr>
+   <tr><td>Links ← →</td><td id="kanal0">Gieren</td></tr>
+   <tr><td>Rechts ↑ ↓</td><td id="kanal3">Nicken</td></tr>
+   <tr><td>Rechts ← →</td><td id="kanal2">Rollen</td></tr>
+   <tr><td>Kamerarad</td><td>Blick hoch / runter</td></tr>
+  </table>
+  <div id="acroGuide"><p data-neutral="Du startest schwebend. Kurz nach vorn nicken, dann zentrieren und etwas mehr Gas geben. Zum Bremsen die Nase anheben. In Kurven Rollen und Gieren kombinieren.">Du startest schwebend. Den rechten Stick kurz nach vorn tippen, dann zentrieren und etwas mehr Gas geben. Zum Bremsen die Nase anheben. In Kurven Rollen und Gieren kombinieren.</p>
+  <p data-neutral="Die Kamera zeigt schräg nach oben. Der Horizont liegt beim Schweben unter der Bildmitte. Der Stick für das Gas federt zurück. Mit der RC-N1-Kurve entspricht die Mitte bei waagerechter Lage ungefähr dem Schwebeschub.">Die Kamera zeigt schräg nach oben. Der Horizont liegt beim Schweben unter der Bildmitte. Der linke Stick federt zurück. Mit der RC-N1-Kurve entspricht die Mitte bei waagerechter Lage ungefähr dem Schwebeschub.</p></div>
+  <p id="assistGuide" data-neutral="Für Tempo auf gleicher Höhe lässt du den Höhen-Stick los und fliegst vorwärts. Zum Bremsen beide Sticks loslassen. Rechne mit Bremsweg. Die Drohne weicht Hindernissen nicht aus.">Für Tempo auf gleicher Höhe lässt du links los und schiebst rechts nach vorne. Zum Bremsen beide Sticks loslassen. Rechne mit Bremsweg. Die Drohne weicht Hindernissen nicht aus.</p>
+  <p>Das Rädchen verstellt nur den Blickwinkel. Beim Loslassen bleibt er stehen. Im Setup kannst du die Richtung umkehren.</p>
+  <button id="done" class="go">Verstanden</button>
+ </div>
+</dialog>
+<dialog id="flugbuch">
+ <button id="buchZu" aria-label="Schließen">✕</button>
+ <div class="buchKopf"><h2>Flugbuch</h2><div id="buchArt" role="group" aria-label="Flugmodus"></div></div>
+ <p id="buchLeer">Noch kein Flug. Ab dem ersten Start stehen hier Flugzeit, Abstürze und dein Verlauf.</p>
+ <div id="buchInhalt" hidden>
+  <div id="buchKacheln"></div>
+  <div class="buchSpalten">
+   <section><h3>Abstürze je 10 Minuten Flugzeit</h3><p id="buchTrend" role="status"></p><div id="buchVerlauf"></div></section>
+   <section><h3>Woran es lag</h3><ul id="buchUrsachen"></ul><p id="buchBrenzlig"></p></section>
+  </div>
+  <h3>Letzte Flüge</h3><table><tbody id="buchListe"></tbody></table>
+ </div>
+</dialog>
+<dialog id="duellLobby" aria-labelledby="duellTitel">
+ <button id="duellSchliessen" aria-label="Schließen">✕</button>
+ <div class="duellKopf"><h2 id="duellTitel">Duell</h2><p id="duellStatus" role="status"></p></div>
+ <div class="duellSpalten">
+  <section><h3>Gegner</h3>
+   <div id="duellGegner" role="group" aria-label="Gegner"><button class="schalter" data-wert="iphone" aria-pressed="true">iPhone in der Nähe</button><button class="schalter" data-wert="bot" aria-pressed="false">Übungsgegner</button></div>
+   <div id="duellGeraete" role="group" aria-label="iPhones in der Nähe"></div>
+   <p id="duellBotDrohne" hidden></p>
+   <div id="duellStaerke" role="group" aria-label="Stärke des Übungsgegners" hidden><button class="schalter" data-wert="leicht" aria-pressed="false">Leicht</button><button class="schalter" data-wert="mittel" aria-pressed="true">Mittel</button><button class="schalter" data-wert="schwer" aria-pressed="false">Schwer</button><button class="schalter" data-wert="profi" aria-pressed="false">Profi</button></div>
+   <p id="duellStaerkeText" hidden></p>
+  </section>
+  <section><h3>Runde</h3>
+   <div class="choice"><span>Modus</span><div id="duellModus" role="group" aria-label="Modus"><button class="schalter" data-wert="rennen" aria-pressed="true">Rennen</button><button class="schalter" data-wert="gefecht" aria-pressed="false">Gefecht</button></div></div>
+   <label class="choice">Gebiet<select id="duellKarte"></select></label>
+   <label class="choice">Strecke<select id="duellStrecke"></select></label>
+   <label class="choice">Drohne<select id="duellDrohne"></select></label>
+  </section>
+ </div>
+ <div class="row duellFuss"><div class="duellLage"><span id="duellBereitschaft"></span><span id="duellTipp" hidden></span></div><button id="duellBereit" class="go" disabled>Bereit</button></div>
+</dialog>
+<footer><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></footer>
+<script src="local.js"></script><script>if(new URLSearchParams(location.search).has("messlauf"))document.write('<script src="messlauf.js"><\/script>')</script><script src="fpv.js"></script>
+</body></html>

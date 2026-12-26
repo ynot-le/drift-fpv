@@ -1,0 +1,107 @@
+{
+ "quelle": "kloppenheim_06_puresky_4k.hdr",
+ "groesse": [
+  4096,
+  2048
+ ],
+ "belichtung": 0.35,
+ "sonne": {
+  "azimut": 284.97,
+  "hoehe": 6.86,
+  "richtung": [
+   -0.9592,
+   0.1194,
+   -0.2564
+  ],
+  "farbe_lin": [
+   1.0,
+   0.545,
+   0.168
+  ],
+  "pixel": [
+   169.8,
+   945.5
+  ]
+ },
+ "dunst_srgb": [
+  0.6255,
+  0.6247,
+  0.6058
+ ],
+ "horizont_srgb": [
+  "#ead6b5",
+  "#f3dfb9",
+  "#f1d7ad",
+  "#d5b79e",
+  "#c1ab9c",
+  "#ceb7a1",
+  "#c2ad9d",
+  "#cab8a3",
+  "#cdbda6",
+  "#bcad9d",
+  "#bdb0a1",
+  "#bcad9e",
+  "#a3978e",
+  "#8e8785",
+  "#7e7c80",
+  "#71727c",
+  "#5e6879",
+  "#5d687b",
+  "#657081",
+  "#717a88",
+  "#79808a",
+  "#7e828a",
+  "#7d7f88",
+  "#677486",
+  "#6f7b8c",
+  "#7e8793",
+  "#8d939b",
+  "#989a9e",
+  "#979a9f",
+  "#999ea3",
+  "#a0a4a6",
+  "#a9aaa9",
+  "#a9a9a8",
+  "#a8a8a8",
+  "#acacab",
+  "#afaeac",
+  "#afaeab",
+  "#aaaaa9",
+  "#a3a5a6",
+  "#9b9ea1",
+  "#92969c",
+  "#8a8e97",
+  "#858994",
+  "#818792",
+  "#7d848f",
+  "#80858e",
+  "#82868d",
+  "#85878e",
+  "#8a8a8f",
+  "#8a8a8d",
+  "#8c8b8d",
+  "#8e8c8c",
+  "#98938f",
+  "#a69e96",
+  "#ada59a",
+  "#b5aa9e",
+  "#beb3a3",
+  "#c8bcaa",
+  "#cbc0ad",
+  "#cfc3ae",
+  "#d2c4af",
+  "#d2c0aa",
+  "#dcc8ae",
+  "#e2cdb0"
+ ],
+ "einstrahlung": {
+  "himmel_waagerecht": 2.5477,
+  "sonne_senkrecht": 0.0025
+ },
+ "dunst_hex": "#a09f9a",
+ "boden_lin": [
+  0.1547,
+  0.1289,
+  0.1032
+ ]
+}

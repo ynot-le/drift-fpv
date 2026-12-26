@@ -1,0 +1,9 @@
+node_modules
+/site/
+/site-mac/
+test/bilder/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+DRIFT am Mac.zip
+docs/messungen/.*.csv

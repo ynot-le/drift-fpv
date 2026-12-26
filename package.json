@@ -1,0 +1,18 @@
+{
+  "name": "drift-fpv",
+  "version": "2.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "astc": "node tools/astc.cjs",
+    "build:iphone": "node tools/build.cjs --iphone",
+    "build:mac": "node tools/build.cjs --ziel=site-mac",
+    "serve": "node tools/server.cjs",
+    "serve:mac": "node tools/server.cjs 4174 site-mac",
+    "bilder": "node test/bilder.cjs",
+    "test:teufelsberg": "node test/gelaende.cjs && node test/teufelsberg.cjs"
+  },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright-core": "1.66.1", "pngjs": "7.0.0" }
+}

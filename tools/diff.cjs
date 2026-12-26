@@ -1,0 +1,2 @@
+const{PNG}=require('pngjs'),fs=require('fs');const r=f=>PNG.sync.read(fs.readFileSync('shots/'+f));
+for(const q of['hoch','handy'])for(const m of['parcours','berlin']){const A=r(`orig_${m}_${q}_clean.png`),B=r(`site_base_${m}_${q}_clean.png`);let n=0,mx=0;for(let i=0;i<A.data.length;i++){const d=Math.abs(A.data[i]-B.data[i]);if(d){n++;mx=Math.max(mx,d)}}console.log(q,m,A.width,A.height,'abweichende Kanalwerte',n,'max',mx)}

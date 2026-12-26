@@ -1,0 +1,1895 @@
+{
+ "gruppen": [
+  {
+   "name": "anlage_x01z06",
+   "mitte": [
+    -413.73,
+    7.45,
+    -86.39
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x01z07",
+   "mitte": [
+    -404.59,
+    5.31,
+    -8.86
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x02z05",
+   "mitte": [
+    -282.51,
+    5.61,
+    -191.21
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x02z07",
+   "mitte": [
+    -310.35,
+    6.74,
+    -26.92
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z05",
+   "mitte": [
+    -175.16,
+    7.3,
+    -194.61
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z06",
+   "mitte": [
+    -198.68,
+    17.46,
+    -115.64
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z07",
+   "mitte": [
+    -209.55,
+    5.5,
+    -11.23
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z08",
+   "mitte": [
+    -160.72,
+    8.01,
+    119.34
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z09",
+   "mitte": [
+    -171.73,
+    6.75,
+    232.62
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x03z10",
+   "mitte": [
+    -169.83,
+    7.52,
+    262.94
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z04",
+   "mitte": [
+    -123.82,
+    1.54,
+    -257.6
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z05",
+   "mitte": [
+    -137.62,
+    7.4,
+    -211.23
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z06",
+   "mitte": [
+    -97.33,
+    13.49,
+    -88.4
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z07",
+   "mitte": [
+    -109.98,
+    7.49,
+    21.51
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z08",
+   "mitte": [
+    -110.74,
+    6.57,
+    104.29
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x04z09",
+   "mitte": [
+    -99.15,
+    3.87,
+    186.59
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z02",
+   "mitte": [
+    -26.96,
+    0.56,
+    -495.95
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z04",
+   "mitte": [
+    30.3,
+    3.61,
+    -256.05
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z05",
+   "mitte": [
+    2.83,
+    7.78,
+    -189.92
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z06",
+   "mitte": [
+    -9.84,
+    17.09,
+    -93.72
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z07",
+   "mitte": [
+    -3.0,
+    40.86,
+    10.28
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z08",
+   "mitte": [
+    -8.37,
+    16.03,
+    109.7
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x05z09",
+   "mitte": [
+    25.85,
+    10.73,
+    177.65
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z01",
+   "mitte": [
+    75.6,
+    5.23,
+    -569.07
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z03",
+   "mitte": [
+    66.92,
+    -0.57,
+    -411.62
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z04",
+   "mitte": [
+    91.53,
+    11.01,
+    -289.57
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z05",
+   "mitte": [
+    89.67,
+    29.04,
+    -189.58
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z06",
+   "mitte": [
+    90.0,
+    40.85,
+    -90.35
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z07",
+   "mitte": [
+    89.66,
+    25.06,
+    10.08
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z08",
+   "mitte": [
+    90.05,
+    12.42,
+    109.25
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x06z09",
+   "mitte": [
+    49.55,
+    13.77,
+    165.85
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x07z04",
+   "mitte": [
+    159.69,
+    9.63,
+    -253.67
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x07z05",
+   "mitte": [
+    185.39,
+    41.8,
+    -189.93
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x07z06",
+   "mitte": [
+    190.72,
+    15.32,
+    -90.35
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x07z07",
+   "mitte": [
+    189.14,
+    17.61,
+    10.13
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x07z08",
+   "mitte": [
+    154.27,
+    12.27,
+    73.64
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x08z03",
+   "mitte": [
+    330.3,
+    11.09,
+    -375.99
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x08z06",
+   "mitte": [
+    314.07,
+    9.55,
+    -88.82
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x08z07",
+   "mitte": [
+    267.66,
+    9.75,
+    -26.65
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x09z02",
+   "mitte": [
+    418.72,
+    7.49,
+    -463.8
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x09z03",
+   "mitte": [
+    390.07,
+    10.73,
+    -390.32
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x09z04",
+   "mitte": [
+    394.88,
+    9.17,
+    -310.34
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x09z05",
+   "mitte": [
+    396.73,
+    8.03,
+    -201.29
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x09z06",
+   "mitte": [
+    361.16,
+    7.46,
+    -102.9
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x10z03",
+   "mitte": [
+    469.39,
+    11.85,
+    -373.89
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x10z04",
+   "mitte": [
+    479.21,
+    11.13,
+    -301.5
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x10z08",
+   "mitte": [
+    502.83,
+    6.93,
+    114.95
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x10z09",
+   "mitte": [
+    501.04,
+    8.97,
+    147.8
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  },
+  {
+   "name": "anlage_x11z09",
+   "mitte": [
+    572.19,
+    7.24,
+    168.58
+   ],
+   "stufen": [
+    [
+     130,
+     "nah"
+    ],
+    [
+     550,
+     "mittel"
+    ],
+    [
+     100000,
+     "fern"
+    ]
+   ]
+  }
+ ],
+ "startpunkte": [],
+ "ersetzt_lod2": [
+  "DENW21ALb800002Z",
+  "DENW21AL1000UHgn",
+  "DENW21AL1000UHgm",
+  "DENW21ALb800002N"
+ ],
+ "quellen": [
+  "3D-Mesh NRW 2024, Block Mesh_1424T24_nw_2024 (Bildflug 14.05.2024), feinste Stufe, mit Fototextur – Geobasis NRW, dl-de/zero-2-0",
+  "DGM1 NRW 2025 (Gelände unter den Anlagen) – Geobasis NRW, dl-de/zero-2-0",
+  "DOP10 NRW 2024 RGBI (NDVI zum Entfernen von Laub) – Geobasis NRW, dl-de/zero-2-0",
+  "3D-Messdaten Laserscanning NRW, Flug 18.02.2025 (Vorhänge unter Rohrbrücken öffnen) – Geobasis NRW, dl-de/zero-2-0",
+  "OpenStreetMap (Parkumriss Relation 9487766, Namen) – © OpenStreetMap-Mitwirkende, ODbL"
+ ],
+ "teile": {
+  "anlage_x01z06": {
+   "mitte": [
+    -413.73,
+    7.45,
+    -86.39
+   ],
+   "radius": 5.1,
+   "dreiecke": {
+    "nah": 10,
+    "mittel": 4,
+    "fern": 4
+   }
+  },
+  "anlage_x01z07": {
+   "mitte": [
+    -404.59,
+    5.31,
+    -8.86
+   ],
+   "radius": 56.9,
+   "dreiecke": {
+    "nah": 1599,
+    "mittel": 423,
+    "fern": 114
+   }
+  },
+  "anlage_x02z05": {
+   "mitte": [
+    -282.51,
+    5.61,
+    -191.21
+   ],
+   "radius": 38.9,
+   "dreiecke": {
+    "nah": 1141,
+    "mittel": 303,
+    "fern": 96
+   }
+  },
+  "anlage_x02z07": {
+   "mitte": [
+    -310.35,
+    6.74,
+    -26.92
+   ],
+   "radius": 51.6,
+   "dreiecke": {
+    "nah": 887,
+    "mittel": 238,
+    "fern": 71
+   }
+  },
+  "anlage_x03z05": {
+   "mitte": [
+    -175.16,
+    7.3,
+    -194.61
+   ],
+   "radius": 57.2,
+   "dreiecke": {
+    "nah": 1715,
+    "mittel": 455,
+    "fern": 133
+   }
+  },
+  "anlage_x03z06": {
+   "mitte": [
+    -198.68,
+    17.46,
+    -115.64
+   ],
+   "radius": 76.7,
+   "dreiecke": {
+    "nah": 4371,
+    "mittel": 1163,
+    "fern": 326
+   }
+  },
+  "anlage_x03z07": {
+   "mitte": [
+    -209.55,
+    5.5,
+    -11.23
+   ],
+   "radius": 53.2,
+   "dreiecke": {
+    "nah": 1298,
+    "mittel": 345,
+    "fern": 125
+   }
+  },
+  "anlage_x03z08": {
+   "mitte": [
+    -160.72,
+    8.01,
+    119.34
+   ],
+   "radius": 19.0,
+   "dreiecke": {
+    "nah": 346,
+    "mittel": 91,
+    "fern": 25
+   }
+  },
+  "anlage_x03z09": {
+   "mitte": [
+    -171.73,
+    6.75,
+    232.62
+   ],
+   "radius": 31.0,
+   "dreiecke": {
+    "nah": 416,
+    "mittel": 109,
+    "fern": 47
+   }
+  },
+  "anlage_x03z10": {
+   "mitte": [
+    -169.83,
+    7.52,
+    262.94
+   ],
+   "radius": 6.2,
+   "dreiecke": {
+    "nah": 27,
+    "mittel": 7,
+    "fern": 1
+   }
+  },
+  "anlage_x04z04": {
+   "mitte": [
+    -123.82,
+    1.54,
+    -257.6
+   ],
+   "radius": 28.2,
+   "dreiecke": {
+    "nah": 735,
+    "mittel": 195,
+    "fern": 71
+   }
+  },
+  "anlage_x04z05": {
+   "mitte": [
+    -137.62,
+    7.4,
+    -211.23
+   ],
+   "radius": 36.7,
+   "dreiecke": {
+    "nah": 1226,
+    "mittel": 327,
+    "fern": 97
+   }
+  },
+  "anlage_x04z06": {
+   "mitte": [
+    -97.33,
+    13.49,
+    -88.4
+   ],
+   "radius": 51.0,
+   "dreiecke": {
+    "nah": 4837,
+    "mittel": 1288,
+    "fern": 603
+   }
+  },
+  "anlage_x04z07": {
+   "mitte": [
+    -109.98,
+    7.49,
+    21.51
+   ],
+   "radius": 64.2,
+   "dreiecke": {
+    "nah": 2331,
+    "mittel": 620,
+    "fern": 238
+   }
+  },
+  "anlage_x04z08": {
+   "mitte": [
+    -110.74,
+    6.57,
+    104.29
+   ],
+   "radius": 68.6,
+   "dreiecke": {
+    "nah": 2232,
+    "mittel": 594,
+    "fern": 184
+   }
+  },
+  "anlage_x04z09": {
+   "mitte": [
+    -99.15,
+    3.87,
+    186.59
+   ],
+   "radius": 73.6,
+   "dreiecke": {
+    "nah": 2441,
+    "mittel": 649,
+    "fern": 210
+   }
+  },
+  "anlage_x05z02": {
+   "mitte": [
+    -26.96,
+    0.56,
+    -495.95
+   ],
+   "radius": 23.9,
+   "dreiecke": {
+    "nah": 645,
+    "mittel": 170,
+    "fern": 41
+   }
+  },
+  "anlage_x05z04": {
+   "mitte": [
+    30.3,
+    3.61,
+    -256.05
+   ],
+   "radius": 20.1,
+   "dreiecke": {
+    "nah": 887,
+    "mittel": 236,
+    "fern": 58
+   }
+  },
+  "anlage_x05z05": {
+   "mitte": [
+    2.83,
+    7.78,
+    -189.92
+   ],
+   "radius": 63.0,
+   "dreiecke": {
+    "nah": 7007,
+    "mittel": 1866,
+    "fern": 624
+   }
+  },
+  "anlage_x05z06": {
+   "mitte": [
+    -9.84,
+    17.09,
+    -93.72
+   ],
+   "radius": 73.3,
+   "dreiecke": {
+    "nah": 16545,
+    "mittel": 4406,
+    "fern": 1660
+   }
+  },
+  "anlage_x05z07": {
+   "mitte": [
+    -3.0,
+    40.86,
+    10.28
+   ],
+   "radius": 83.5,
+   "dreiecke": {
+    "nah": 31223,
+    "mittel": 8323,
+    "fern": 2477
+   }
+  },
+  "anlage_x05z08": {
+   "mitte": [
+    -8.37,
+    16.03,
+    109.7
+   ],
+   "radius": 72.2,
+   "dreiecke": {
+    "nah": 7441,
+    "mittel": 1981,
+    "fern": 761
+   }
+  },
+  "anlage_x05z09": {
+   "mitte": [
+    25.85,
+    10.73,
+    177.65
+   ],
+   "radius": 36.9,
+   "dreiecke": {
+    "nah": 813,
+    "mittel": 215,
+    "fern": 55
+   }
+  },
+  "anlage_x06z01": {
+   "mitte": [
+    75.6,
+    5.23,
+    -569.07
+   ],
+   "radius": 9.2,
+   "dreiecke": {
+    "nah": 111,
+    "mittel": 30,
+    "fern": 30
+   }
+  },
+  "anlage_x06z03": {
+   "mitte": [
+    66.92,
+    -0.57,
+    -411.62
+   ],
+   "radius": 17.9,
+   "dreiecke": {
+    "nah": 76,
+    "mittel": 20,
+    "fern": 9
+   }
+  },
+  "anlage_x06z04": {
+   "mitte": [
+    91.53,
+    11.01,
+    -289.57
+   ],
+   "radius": 70.3,
+   "dreiecke": {
+    "nah": 13353,
+    "mittel": 3560,
+    "fern": 887
+   }
+  },
+  "anlage_x06z05": {
+   "mitte": [
+    89.67,
+    29.04,
+    -189.58
+   ],
+   "radius": 74.3,
+   "dreiecke": {
+    "nah": 27997,
+    "mittel": 7457,
+    "fern": 1891
+   }
+  },
+  "anlage_x06z06": {
+   "mitte": [
+    90.0,
+    40.85,
+    -90.35
+   ],
+   "radius": 75.2,
+   "dreiecke": {
+    "nah": 26188,
+    "mittel": 6975,
+    "fern": 1927
+   }
+  },
+  "anlage_x06z07": {
+   "mitte": [
+    89.66,
+    25.06,
+    10.08
+   ],
+   "radius": 72.1,
+   "dreiecke": {
+    "nah": 8074,
+    "mittel": 2149,
+    "fern": 805
+   }
+  },
+  "anlage_x06z08": {
+   "mitte": [
+    90.05,
+    12.42,
+    109.25
+   ],
+   "radius": 73.3,
+   "dreiecke": {
+    "nah": 5134,
+    "mittel": 1368,
+    "fern": 460
+   }
+  },
+  "anlage_x06z09": {
+   "mitte": [
+    49.55,
+    13.77,
+    165.85
+   ],
+   "radius": 14.8,
+   "dreiecke": {
+    "nah": 88,
+    "mittel": 23,
+    "fern": 10
+   }
+  },
+  "anlage_x07z04": {
+   "mitte": [
+    159.69,
+    9.63,
+    -253.67
+   ],
+   "radius": 25.0,
+   "dreiecke": {
+    "nah": 195,
+    "mittel": 52,
+    "fern": 12
+   }
+  },
+  "anlage_x07z05": {
+   "mitte": [
+    185.39,
+    41.8,
+    -189.93
+   ],
+   "radius": 79.0,
+   "dreiecke": {
+    "nah": 12701,
+    "mittel": 3384,
+    "fern": 963
+   }
+  },
+  "anlage_x07z06": {
+   "mitte": [
+    190.72,
+    15.32,
+    -90.35
+   ],
+   "radius": 71.5,
+   "dreiecke": {
+    "nah": 10062,
+    "mittel": 2678,
+    "fern": 934
+   }
+  },
+  "anlage_x07z07": {
+   "mitte": [
+    189.14,
+    17.61,
+    10.13
+   ],
+   "radius": 71.0,
+   "dreiecke": {
+    "nah": 3522,
+    "mittel": 939,
+    "fern": 366
+   }
+  },
+  "anlage_x07z08": {
+   "mitte": [
+    154.27,
+    12.27,
+    73.64
+   ],
+   "radius": 23.4,
+   "dreiecke": {
+    "nah": 634,
+    "mittel": 169,
+    "fern": 90
+   }
+  },
+  "anlage_x08z03": {
+   "mitte": [
+    330.3,
+    11.09,
+    -375.99
+   ],
+   "radius": 34.4,
+   "dreiecke": {
+    "nah": 717,
+    "mittel": 191,
+    "fern": 83
+   }
+  },
+  "anlage_x08z06": {
+   "mitte": [
+    314.07,
+    9.55,
+    -88.82
+   ],
+   "radius": 55.3,
+   "dreiecke": {
+    "nah": 1745,
+    "mittel": 465,
+    "fern": 119
+   }
+  },
+  "anlage_x08z07": {
+   "mitte": [
+    267.66,
+    9.75,
+    -26.65
+   ],
+   "radius": 53.4,
+   "dreiecke": {
+    "nah": 552,
+    "mittel": 144,
+    "fern": 36
+   }
+  },
+  "anlage_x09z02": {
+   "mitte": [
+    418.72,
+    7.49,
+    -463.8
+   ],
+   "radius": 29.9,
+   "dreiecke": {
+    "nah": 688,
+    "mittel": 183,
+    "fern": 82
+   }
+  },
+  "anlage_x09z03": {
+   "mitte": [
+    390.07,
+    10.73,
+    -390.32
+   ],
+   "radius": 66.2,
+   "dreiecke": {
+    "nah": 1905,
+    "mittel": 506,
+    "fern": 131
+   }
+  },
+  "anlage_x09z04": {
+   "mitte": [
+    394.88,
+    9.17,
+    -310.34
+   ],
+   "radius": 54.7,
+   "dreiecke": {
+    "nah": 510,
+    "mittel": 136,
+    "fern": 51
+   }
+  },
+  "anlage_x09z05": {
+   "mitte": [
+    396.73,
+    8.03,
+    -201.29
+   ],
+   "radius": 7.7,
+   "dreiecke": {
+    "nah": 23,
+    "mittel": 6,
+    "fern": 6
+   }
+  },
+  "anlage_x09z06": {
+   "mitte": [
+    361.16,
+    7.46,
+    -102.9
+   ],
+   "radius": 24.3,
+   "dreiecke": {
+    "nah": 520,
+    "mittel": 137,
+    "fern": 34
+   }
+  },
+  "anlage_x10z03": {
+   "mitte": [
+    469.39,
+    11.85,
+    -373.89
+   ],
+   "radius": 38.1,
+   "dreiecke": {
+    "nah": 2637,
+    "mittel": 701,
+    "fern": 411
+   }
+  },
+  "anlage_x10z04": {
+   "mitte": [
+    479.21,
+    11.13,
+    -301.5
+   ],
+   "radius": 54.9,
+   "dreiecke": {
+    "nah": 3285,
+    "mittel": 873,
+    "fern": 478
+   }
+  },
+  "anlage_x10z08": {
+   "mitte": [
+    502.83,
+    6.93,
+    114.95
+   ],
+   "radius": 47.1,
+   "dreiecke": {
+    "nah": 750,
+    "mittel": 197,
+    "fern": 49
+   }
+  },
+  "anlage_x10z09": {
+   "mitte": [
+    501.04,
+    8.97,
+    147.8
+   ],
+   "radius": 60.5,
+   "dreiecke": {
+    "nah": 2039,
+    "mittel": 543,
+    "fern": 129
+   }
+  },
+  "anlage_x11z09": {
+   "mitte": [
+    572.19,
+    7.24,
+    168.58
+   ],
+   "radius": 32.3,
+   "dreiecke": {
+    "nah": 182,
+    "mittel": 48,
+    "fern": 11
+   }
+  }
+ },
+ "stufen": {
+  "nah": 130,
+  "mittel": 550
+ },
+ "materialien": {
+  "atlas0": {
+   "farbe": "atlas0_farbe.jpg"
+  },
+  "atlas1": {
+   "farbe": "atlas1_farbe.jpg"
+  },
+  "atlas2": {
+   "farbe": "atlas2_farbe.jpg"
+  },
+  "atlas3": {
+   "farbe": "atlas3_farbe.jpg"
+  },
+  "atlas4": {
+   "farbe": "atlas4_farbe.jpg"
+  },
+  "atlas5": {
+   "farbe": "atlas5_farbe.jpg"
+  },
+  "atlas6": {
+   "farbe": "atlas6_farbe.jpg"
+  }
+ },
+ "landeplaetze": [
+  {
+   "name": "gichtbuehne",
+   "x": -1.75,
+   "y": 56.67,
+   "z": -13.25
+  },
+  {
+   "name": "hochofen_2",
+   "x": 64.75,
+   "y": 59.97,
+   "z": -122.75
+  },
+  {
+   "name": "gasometer",
+   "x": 180.25,
+   "y": 22.55,
+   "z": -90.25
+  },
+  {
+   "name": "moellerbunker",
+   "x": 53.75,
+   "y": 9.37,
+   "z": -201.75
+  },
+  {
+   "name": "kraftzentrale",
+   "x": 69.75,
+   "y": 22.44,
+   "z": 120.25
+  }
+ ],
+ "durchfluege": [
+  {
+   "name": "Unter der Rohrbrücke 1",
+   "von": [
+    -151.39,
+    6.29,
+    257.86
+   ],
+   "bis": [
+    -172.09,
+    6.29,
+    236.15
+   ]
+  },
+  {
+   "name": "Unter der Rohrbrücke 2",
+   "von": [
+    238.44,
+    10.16,
+    -74.33
+   ],
+   "bis": [
+    224.57,
+    10.16,
+    -72.43
+   ]
+  },
+  {
+   "name": "Unter der Rohrbrücke 3",
+   "von": [
+    147.92,
+    9.67,
+    -128.66
+   ],
+   "bis": [
+    130.53,
+    9.67,
+    -104.21
+   ]
+  }
+ ],
+ "dreiecke": {
+  "nah": 213861,
+  "mittel": 56942,
+  "fern": 18025
+ },
+ "park": {
+  "glb": "park.glb",
+  "kollision": "park_kollision.json",
+  "landbar": "park_landbar.json",
+  "hinweis": "Park ohne Fotonetz (Nachbesserung 24.12.): LoD2-Hallen außerhalb des Kerns und Blöcke aus den Laserpunkten (daten/duisburg/anlagen/park_bloecke.py, park_bauen.py). frei: false oder ?anlagen=foto zeigt das Fotonetz",
+  "landeplaetze": [
+   {
+    "name": "moellerbunker",
+    "x": 53.75,
+    "y": 8.0,
+    "z": -201.75
+   }
+  ],
+  "durchfluege": [
+   {
+    "name": "Unter der Bandbrücke am Möllerbunker",
+    "von": [
+     79.15,
+     3.5,
+     -213.82
+    ],
+    "bis": [
+     88.38,
+     3.5,
+     -229.27
+    ]
+   },
+   {
+    "name": "Unter der Rohrbrücke Nordost",
+    "von": [
+     492.66,
+     9.41,
+     -365.1
+    ],
+    "bis": [
+     472.98,
+     9.41,
+     -387.74
+    ]
+   },
+   {
+    "name": "Unter der Rohrbrücke an der Emscherhalle",
+    "von": [
+     448.35,
+     5.45,
+     -308.51
+    ],
+    "bis": [
+     460.36,
+     5.45,
+     -295.09
+    ]
+   }
+  ]
+ }
+}

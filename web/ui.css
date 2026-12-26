@@ -1,0 +1,385 @@
+@font-face{font-family:Inter;src:url(inter.woff2)}@font-face{font-family:Race;src:url(barlow.woff2)}@font-face{font-family:Mono;src:url(mono.woff2)}
+:root{--accent:#d9ff43;--edge:clamp(24px,4vw,82px);font:15px Inter,Arial,sans-serif;color:white;background:#101419;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;overflow:hidden}
+canvas,.vignette,.overlay,#hud{position:fixed;inset:0;width:100%;height:100%}
+.vignette{background:linear-gradient(180deg,#07101980,transparent 23%,transparent 42%,#041016c9 100%),linear-gradient(48deg,#030b10bb,transparent 62%);pointer-events:none}
+header,.ops,.brand,.row,.over,button,nav,.sticks,.choice,.status,.stats,#instruments{display:flex;align-items:center}
+header{position:fixed;top:5%;left:var(--edge);right:var(--edge);justify-content:space-between;z-index:2}
+.brand{font:36px/.9 Race;letter-spacing:-.7px;gap:6px;filter:drop-shadow(0 1px 5px #0005)}
+.brand i{color:var(--accent);font-style:normal}.brand svg{color:var(--accent);margin-right:5px}
+button{color:white;cursor:pointer;background:#10171eda;backdrop-filter:blur(12px);border:1px solid #ffffff36;justify-content:center;gap:10px;font:650 14px Inter;padding:0 20px;height:48px;border-radius:8px;transition:background .16s;white-space:nowrap}
+button:hover,button[aria-pressed=true]{background:#f8f9f8;color:#12181b}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ops,.row,nav{gap:10px}.ops button{height:44px;padding:0 15px;font-size:13px}#fs{width:44px;padding:0}
+.bars{display:flex;align-items:end;gap:2px;height:15px}.bars b{width:3px;height:6px;background:#a0a9ae}.bars b:nth-child(2){height:9px}.bars b:nth-child(3){height:12px}.bars b:nth-child(4){height:15px}.on b{background:#a9df44}
+#loading{position:fixed;top:48%;width:100%;text-align:center;font:14px Mono}
+main{position:fixed;bottom:10%;left:var(--edge);width:min(55vw,680px)}
+.over,.mode,small,.status,#shortcuts,#warning,.live{font:13px Mono;letter-spacing:1.5px;text-transform:uppercase}
+.over{gap:14px;text-shadow:0 1px 3px #0009}.over span:first-child,.overlay .over,dialog .over{color:var(--accent)}
+em{width:36px;height:1px;background:currentColor;opacity:.65}
+h1,h2{font:clamp(74px,10.6vw,180px)/.93 Race;text-transform:uppercase;margin:12px 0;letter-spacing:-.024em;text-shadow:0 4px 18px #13192135}
+p{line-height:1.55;margin:12px 0 24px;color:#cdd3d6}main p{max-width:458px;color:#fff;text-shadow:0 1px 5px #000b;font-weight:480}
+nav{margin:26px 0 15px}main .row button{height:56px}
+.go{background:var(--accent);color:#101714;font-weight:760;border:none;padding:0 26px;font-size:16px}
+.go:hover{background:#ecff9d}
+.go svg{fill:currentColor;stroke-width:1px}
+kbd{font:15px Mono;border:1px solid currentColor;border-radius:4px;padding:0 5px;line-height:21px;opacity:.7;margin-left:10px}
+#start{min-width:239px}#help,.sub{border:none;background:transparent;backdrop-filter:none}#help:hover,.sub:hover{color:var(--accent)}
+aside{position:fixed;right:var(--edge);bottom:10%;width:295px;padding:21px 24px;border:1px solid #ffffff33;background:#0b141ba8;backdrop-filter:blur(14px);border-radius:13px}
+aside .over{font-size:11px;justify-content:space-between}aside em{flex:1;background:#ffffff54}
+.sticks{justify-content:space-around;gap:19px;text-align:center;margin-top:18px}
+.gate{width:88px;height:88px;border-radius:50%;border:1px solid #ffffff6e;position:relative;margin:0 auto 10px;background:linear-gradient(90deg,transparent 49%,#ffffff4d 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#ffffff4d 50%,transparent 51%),#0a1119a3}
+.gate span{position:absolute;background:var(--accent);width:11px;height:11px;left:50%;top:50%;margin:-5.5px;border-radius:50%;box-shadow:0 0 10px #d9ff4377}
+.sticks b{font-size:12px;font-weight:550;display:block}small{font-size:11px;opacity:.78}.mode{font-size:11px;border-top:1px solid #ffffff36;padding-top:15px;margin-top:16px;text-align:center}
+footer{position:fixed;left:var(--edge);bottom:2.6%;font-size:10px;text-shadow:0 1px 3px #000}
+a{color:#fffd;text-decoration:none}
+body:not([data-state=menu]) :is(header,main,aside){display:none}
+body[data-state=fly] .vignette{background:radial-gradient(ellipse,#0000 50%,#08121845)}
+body[data-state=fly]{cursor:none}
+#hud{pointer-events:none;font:14px Mono;text-shadow:0 1px 4px #000,0 1px 8px #000}
+.status,#instruments,#shortcuts,#warning{position:absolute;gap:22px}
+.status{top:5%;left:var(--edge)}.status span:first-child,#warning{color:var(--accent)}
+#cross{position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 3px black;border-radius:50%}
+#instruments{bottom:7%;left:var(--edge);gap:30px}
+#instruments strong{font:38px Race}
+.power{width:96px;font-size:13px}.power div{height:5px;background:#1f272cb0;margin-top:6px}.power b{display:block;background:var(--accent);height:100%}
+#shortcuts{right:var(--edge);bottom:7%;font-size:12px}
+#warning{top:12%;width:100%;text-align:center}
+.overlay{display:flex;flex-direction:column;justify-content:center;background:#050e16b3;align-items:center;backdrop-filter:blur(6px)}
+h2{font-size:clamp(65px,8vw,130px)}
+.stats{margin:20px 0 40px;gap:48px;text-align:center;font:13px Mono}.stats strong{display:block;font:39px Race}.sub{margin-top:14px}
+dialog{background:#11191f;color:white;border:1px solid #ffffff36;border-radius:16px;padding:32px;width:min(510px,96vw);max-height:92vh}
+dialog::backdrop{background:#0007;backdrop-filter:blur(5px)}
+dialog h2{font-size:54px}dialog .over{font-size:11px}dialog p{font-size:13px;margin:12px 0}
+#close,#buchZu{position:absolute;right:18px;top:18px;padding:0;width:36px;height:36px}
+.choice,dialog .row{justify-content:space-between;margin-top:18px;font-size:13px}
+input{accent-color:var(--accent)}input[type=range]{width:100%;cursor:pointer}
+#controls label{display:grid;grid-template-columns:37% 1fr 22%;align-items:center;font-size:13px;margin:12px 0}
+output{font:12px Mono;text-align:right}select{font:12px Inter;padding:7px;max-width:70%;border-radius:5px;border:1px solid #555}
+table{width:100%;font-size:12px;text-align:left;border-collapse:collapse}
+td,th{padding:9px 0;border-bottom:1px solid #ffffff22}
+.live{margin:17px 0;color:var(--accent);font-size:12px;line-height:1.8}
+#done{margin-top:20px}
+@media(max-height:700px){main,aside{bottom:8%}h1{font-size:85px}main p{margin:8px 0}nav{margin:15px 0 10px}header{top:4%}}
+@media(max-width:850px){aside{display:none}main{width:88vw}#shortcuts{display:none}button{padding:0 12px}.ops button{padding:0 8px}.brand{font-size:27px}.brand svg{width:35px}#settings span{display:none}.row,nav{gap:6px}}
+
+.mode{letter-spacing:.5px;white-space:nowrap} .over #region{letter-spacing:1px}#rewind{font-size:13px}#pause .row{flex-wrap:wrap;justify-content:center}
+
+#launch{background:#0b141b80;border:1px solid #ffffff44;color:white;letter-spacing:1px;text-transform:uppercase;font:12px Mono;padding:5px 8px;cursor:pointer}#launch:hover{background:#11191f}
+#launch option{background:#11191f}
+
+.schoolLink{display:flex;align-items:center;justify-content:center;gap:9px;height:56px;padding:0 20px;font-weight:650;font-size:15px;color:#fff;border:1px solid #ffffff5e;background:#10171eda;border-radius:8px}.schoolLink svg{width:23px;height:23px;color:var(--accent)}.schoolLink:hover{color:var(--accent);border-color:var(--accent)}#menu>.row{flex-wrap:wrap}@media(max-width:1090px){#menu .row #start{min-width:0;padding:0 14px}#menu .row kbd{display:none}.schoolLink,#menu .row #help{padding:0 11px}}
+.flyOptions,.picker,#planned,.dial{display:flex;align-items:center}
+.flyOptions{gap:12px;margin:0 0 18px}
+.picker,#planned{height:48px;color:white;background:#091319dd;backdrop-filter:blur(12px);border:1px solid #ffffff36;border-radius:8px;cursor:pointer}
+.picker{padding:0 10px 0 16px;gap:12px}
+.picker span{font:11px Mono;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+.picker select{background:transparent;cursor:pointer;color:#fff;max-width:none;padding:6px 0 6px 8px;border:0;border-left:1px solid #ffffff36;border-radius:0;font:600 14px Inter}
+.picker option{background:#121c22}
+#planned{padding:0 14px;font:550 13px Inter;gap:8px}
+#planned input,.dial input{margin:0;width:16px;height:16px;cursor:pointer}
+.dial{font:13px Inter;gap:10px;margin-top:16px}
+#pause .picker{margin-bottom:24px}
+#modeTitle{font:12px Mono;color:var(--accent)}
+#modeTip{font:13px/1.45 Inter;letter-spacing:0;text-transform:none;white-space:normal;margin-top:7px}
+#cameraTilt{color:#fff}.status{background:#08101766;padding:6px 12px;border-radius:5px}
+#monitor .mode{text-align:left}
+#spots{margin-bottom:12px}
+@media(max-width:1110px){#spots button{padding:0 12px}#monitor{width:261px;padding:18px}#planned{font-size:12px;padding:0 10px}.picker span{display:none}.picker select{border:0;padding:0}.flyOptions{gap:8px}}
+@media(max-width:940px){#monitor{display:none}main{width:90vw}}
+@media(max-height:760px){h1{font-size:84px}main p{margin:8px 0}main{bottom:8%}#spots{margin:16px 0 10px}.flyOptions{margin-bottom:10px}}
+@media(max-height:595px){header{top:12px}main,.overlay{max-height:calc(100% - 78px);overflow:auto}main{bottom:10px}h1{font-size:54px}.overlay{max-height:100%;justify-content:start;padding:24px 0}main p{font-size:13px}body[data-state=menu] footer{display:none}}
+@media(max-width:570px){#spots,.flyOptions{flex-wrap:wrap}#spots button{height:40px;padding:0 10px}#spots svg,#help kbd,.status #fps{display:none}.picker,#planned{height:40px}#instruments,.status{gap:12px}.status{font-size:11px}.schoolLink{font-size:13px}#help{font-size:12px}}
+
+#dialInput{font:11px Mono;color:#f6fafdd9;text-align:center;margin-top:12px}
+/* Race navigation */
+#spots button{padding:0 15px}
+#courseChoice{display:flex;align-items:center;gap:12px;margin:12px 0}
+#courseChoice select{font:600 14px Inter;color:white;background:#091319dd;padding:10px 12px;border:1px solid #ffffff50;cursor:pointer}
+#bestTime,#runResult{font:13px Mono;color:var(--accent);text-shadow:0 1px 5px #071116}
+#runResult{font-size:17px;margin:-16px 0 24px;text-align:center}
+#race{position:fixed;inset:0;pointer-events:none;color:white;text-shadow:0 1px 3px #090e14}
+#lap,#routeTip{position:absolute;background:#08121dd9;border-radius:10px;padding:12px 18px;backdrop-filter:blur(8px)}
+#lap{right:var(--edge);top:5%;min-width:192px}
+#lap>div:first-child{display:flex;align-items:center;gap:15px;justify-content:space-between}
+#lapTime{font:600 20px Mono}#gateCount{color:var(--accent);font:13px Mono}
+.raceBar{height:3px;background:#ffffff2e;margin-top:8px}.raceBar i{display:block;background:var(--accent);height:100%}
+#routeTip{bottom:6%;left:50%;transform:translateX(-50%);text-align:center;max-width:48%}
+#routeTip strong{color:var(--accent);font:17px Inter;font-weight:720}
+#cue{display:block;font:14px Inter;letter-spacing:0;text-transform:none;margin-top:5px}
+#bearing{display:grid;justify-items:center;gap:3px;position:absolute;transform:translate(-50%,-50%);font:12px Mono}
+#bearing svg{width:32px;height:32px;fill:var(--accent);filter:drop-shadow(0 1px 4px #071116)}
+.onCourse #shortcuts{display:none}
+#flightButtons{display:flex;gap:6px;position:fixed;right:var(--edge);top:max(10px,env(safe-area-inset-top));z-index:5}
+#flightButtons button{width:42px;height:40px;padding:0;touch-action:none;font-size:19px;color:white;background:#06111bd1}
+#flightButtons button svg{width:22px;height:22px}#ansichtWechsel:not([data-ansicht=fpv]){color:var(--accent)}
+[data-ansicht=verfolger] #cross,[data-ansicht=sicht] #cross,[data-ansicht=verfolger] #cameraTilt,[data-ansicht=sicht] #cameraTilt{display:none}
+/* Sichtflug: dünner Ring um die Drohne, sobald sie im Bild nur noch wenige Pixel groß ist (src/ansicht.js setzt Ort und Deckkraft) */
+#drohnenRing{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px;border-radius:50%;border:1.5px solid #ffffffd9;box-shadow:0 0 0 1px #0a121880,inset 0 0 0 1px #0a121866;will-change:transform,opacity}
+.mobile{--edge:max(14px,env(safe-area-inset-left),env(safe-area-inset-right));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+.mobile #view,.mobile #hud{touch-action:none}
+.mobile .status{top:max(10px,env(safe-area-inset-top));gap:10px;font-size:11px}
+.mobile #shortcuts,.mobile kbd{display:none}
+.mobile #lap{left:50%;right:auto;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));padding:6px 12px;min-width:160px}
+.mobile #lapTime{font-size:15px}.mobile #gateCount{font-size:11px}.mobile .raceBar{margin-top:4px}
+.mobile #instruments{left:50%;transform:translateX(-50%);bottom:max(11px,env(safe-area-inset-bottom));gap:15px;white-space:nowrap;font-size:11px}
+.mobile #instruments strong{font-size:23px}.mobile .power{width:67px;font-size:11px}
+/* oben statt unten: mit 30 Grad Kamera liegt das nächste Tor beim langsamen Fliegen in der unteren Bildhälfte */
+.mobile #routeTip{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 43px);width:max-content;max-width:calc(100vw - 2*var(--edge));padding:5px 12px}
+.mobile #routeTip strong{font-size:13px}.mobile #cue{display:inline;margin-left:9px;font-size:12px;line-height:1.2}
+body.mobile[data-state=fly]{cursor:auto}.mobile #warning{top:22%;font-size:10px}
+.mobile .overlay{overflow:auto;max-height:100%;padding:14px var(--edge)}
+.mobile .overlay .row{justify-content:center;flex-wrap:wrap}
+.mobile .overlay button{padding:0 12px;height:40px;font-size:13px}
+.mobile #monitor{display:none}
+.mobile[data-state=menu] footer:not([hidden]){display:block!important;bottom:2px;left:auto;right:var(--edge);font-size:8px}
+@media(max-width:1140px){#spots button{padding:0 10px;gap:6px}#spots{gap:7px}main{width:calc(100vw - 345px)}}
+@media(max-width:1000px){main{width:calc(100vw - 2*var(--edge))}#monitor{display:none}}
+@media(max-height:610px){
+ header{top:max(6px,env(safe-area-inset-top))}.ops button,.ops #fs{height:35px;padding:0 10px}
+ .brand{font-size:26px}.brand svg{width:31px}
+ main{bottom:max(14px,env(safe-area-inset-bottom));width:calc(100vw - 2*var(--edge));max-height:calc(100dvh - 60px - env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:none}
+ main h1{font-size:clamp(38px,12vh,56px);margin:7px 0}main p{font-size:12px;max-width:540px;line-height:1.35;margin:5px 0}
+ main .over{font-size:10px}.over #launch{font-size:11px;padding:4px 7px}
+ #spots{margin:8px 0}#spots button{height:36px;font-size:12px}#spots svg{width:16px;height:16px}
+ .flyOptions,#courseChoice{display:inline-flex;vertical-align:middle;margin:0 8px 8px 0;gap:7px}
+ .picker,#planned,#courseChoice select{height:36px;padding:0 9px}.picker select,#courseChoice select{font-size:12px}
+ #bestTime{font-size:10px}#menu .row button,.schoolLink{height:40px;font-size:13px}
+ .overlay{justify-content:safe center;padding:8px var(--edge)}
+ #pause h2{font-size:42px;margin:5px 0}.stats{margin:4px 0 9px;gap:32px;font-size:11px}
+ .stats strong{font-size:25px}#runResult{font-size:13px;margin:0 0 10px}#pause .picker{margin-bottom:9px}
+ #pause .row{gap:6px}.sub{margin-top:3px}.status #time{display:none}
+}
+@media(max-width:680px){
+ #spots{flex-wrap:wrap}#spots button{height:36px;padding:0 9px;font-size:12px}#spots button svg{display:none}
+ #courseChoice{flex-wrap:wrap;gap:6px}#courseChoice select{font-size:12px}.flyOptions{flex-wrap:wrap}
+ #menu{bottom:max(22px,env(safe-area-inset-bottom));max-height:calc(100dvh - 116px);overflow:auto}
+ #title{font-size:61px}#detail{font-size:13px}#bestTime{font-size:11px}
+ .mobile #routeTip{max-width:92vw}.mobile .status #fps{display:none}
+ .mobile #cameraTilt{display:none}
+ #runResult{font-size:14px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ .mobile #lap{top:calc(max(15px,env(safe-area-inset-top)) + 49px)}.mobile #routeTip{top:calc(max(15px,env(safe-area-inset-top)) + 92px)}
+ .mobile #menu{max-height:calc(100dvh - 120px - env(safe-area-inset-bottom))}.mobile #settings span{display:none}
+}
+@media(max-height:340px) and (orientation:landscape){
+ #detail{display:none}main h1{font-size:33px}#spots{margin:5px 0}
+}
+
+.mobile #guide .live{line-height:1.55;white-space:normal}
+.mobile #accessory:not(:empty){margin-bottom:4px}
+button:disabled,button:disabled:hover,.go:disabled,.go:disabled:hover{cursor:not-allowed;background:#18242cf0;color:#c9d2d7;border:1px solid #ffffff3d;box-shadow:none;transform:none}
+#start:disabled svg,#start:disabled kbd{display:none}
+#lost{color:var(--accent);font-size:13px;margin:0 0 10px}
+
+#race:not([hidden])~#hud #cameraTilt{display:none}
+/* Ideallinie wie das Rennen: Die Anzeige oben mittig würde sonst auf iPhones mit Notch (Rand rund 59 px) die Kameraneigung am Ende der Statuszeile verdecken */
+#linieHud:not([hidden])~#hud #cameraTilt{display:none}
+/* Flughilfen. Türkis = so soll der Hebel, Grün = deine Eingabe, wie in der Flugschule. Bewegt wird nur mit transform, das kostet kaum Zeit */
+#hilfen{--soll:#63efef;--eng:#ffb02e;--rot:#ff6a5e;position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#bahn i,#marke,#lage .ziel{position:absolute;left:0;top:0}#bahn i,#marke,.himmel,.zeiger,.ziel,.pfeil,.ring,.ich{will-change:transform}
+#bahn i{width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0a1218a6;opacity:.9}
+#bahn.eng{color:var(--eng)}#bahn.rot{color:var(--rot)}#bahn.eng i,#bahn.rot i{background:currentColor}
+#marke svg{position:absolute;left:-22px;top:-22px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #000)}
+#marke b{position:absolute;left:25px;top:-13px;padding:4px 8px;border-radius:6px;background:#0a1218d9;font:650 13px/18px Inter;white-space:nowrap}#marke.links b{left:auto;right:25px}
+/* Außenansicht: Liegt die Aufprallmarke auf der Drohne, rückt sie nach außen, der Strich zeigt zum Aufprallort */
+#marke .leit{position:absolute;left:0;top:-1px;width:1px;height:2px;background:currentColor;transform-origin:0 50%;filter:drop-shadow(0 0 1.5px #000)}
+/* Aufprallort nicht im Bild: Warnung am Rand, auf der Seite, wo es knallt */
+#rand{position:absolute;padding:6px 10px;border-radius:6px;background:#0a1218e0;font:650 14px/18px Inter;white-space:nowrap}#rand:before{content:"";display:inline-block;margin-right:8px;border:6px solid transparent;border-top:0;border-bottom:10px solid currentColor}
+#rand.unten,#rand.oben{left:50%;transform:translateX(-50%)}#rand.unten{bottom:20%}#rand.oben{top:76px}#rand.unten:before{transform:rotate(180deg)}
+#rand.links,#rand.rechts{top:50%;transform:translateY(-50%)}#rand.links{left:var(--edge)}#rand.rechts{right:var(--edge)}#rand.links:before{transform:rotate(-90deg)}#rand.rechts:before{transform:rotate(90deg)}
+#lage{position:absolute;left:var(--edge);bottom:calc(7% + 76px);width:104px;height:104px}
+#lage svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
+.kugel{position:absolute;inset:4px;border-radius:50%;overflow:hidden;box-shadow:0 1px 4px 4px #0009}
+.himmel{position:absolute;inset:-60%;background:linear-gradient(#2f6ea6,#69a9d8 calc(50% - 1px),#fff calc(50% - 1px) calc(50% + 1px),#8a6040 calc(50% + 1px),#523621)}
+.himmel:before,.himmel:after{content:"";position:absolute;left:calc(50% - 10px);width:20px;top:calc(50% - 16px);height:1px;background:#fffc;box-shadow:0 -13px #fffc}.himmel:after{top:calc(50% + 15px);box-shadow:0 13px #fffc}
+#lage .zeiger{fill:#fff;stroke:#0a1218;stroke-width:1}
+#lage .rand{stroke-width:3.4}#lage .rand .mitte{fill:#fff;stroke:none}#lage .rand circle:first-child{stroke:#e9eef0;stroke-width:3}
+#lage.eben .rand,#lage.eben .rand circle:first-child{stroke:var(--accent)}#lage.eben .rand .mitte{fill:var(--accent)}
+#lage .ziel{left:50%;top:50%;width:17px;height:17px;margin:-8.5px;border-radius:50%;background:var(--soll);border:2.5px solid #0a1218}
+.hebel{position:absolute;top:50%;left:calc(50% + min(122px,50vw - 130px));width:116px;height:116px;margin-top:-58px;border-radius:50%;background:#0a12188c;border:2px solid #ffffff5c}
+#hebelLinks{left:auto;right:calc(50% + min(122px,50vw - 130px))}
+.pfeil{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--soll);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.hebel .ring{display:none;position:absolute;inset:calc(50% - 17px);border-radius:50%;border:5px solid var(--soll)}.halten .pfeil{display:none}.halten .ring{display:block}
+.ich{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--accent);border:3px solid #0a1218}
+#hebelSatz{position:absolute;left:0;right:0;bottom:calc(50% + 62px);margin:auto;width:max-content;max-width:90vw;padding:8px 15px;border-radius:8px;background:#0a1218e0;color:#fff;font:650 17px/22px Inter}
+#hebelSatz.gefahr{color:var(--soll)}#hebelSatz.gut{color:var(--accent)}
+.mobile #lage{width:88px;height:88px;bottom:max(12px,env(safe-area-inset-bottom))}.mobile #rand.unten{bottom:calc(max(11px,env(safe-area-inset-bottom)) + 38px)}.mobile[data-state=fly] footer{left:auto;right:var(--edge)}
+
+.flugwahl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-bottom:24px}#pause .flugwahl .picker{margin:0 10px 0 0}
+.imBild{font:11px Mono;letter-spacing:1px;text-transform:uppercase;color:#cdd3d6}.schalter{height:40px;padding:0 14px;gap:8px;font-size:13px;color:#a3afb6}.schalter:before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid currentColor}
+.schalter[aria-pressed=true]{background:#10171eda;color:#fff;border-color:#d9ff4399}.schalter[aria-pressed=true]:before{background:var(--accent);border-color:var(--accent)}
+#lehre{margin:0 0 6px;max-width:660px;text-align:center;color:#fff;font-size:15px;line-height:1.4}#bilanz{margin:0 0 18px;font:13px Mono;color:#cdd3d6;text-align:center}
+
+#buch small{font:12px Mono;letter-spacing:0;text-transform:none;color:var(--accent)}#buch small:empty{display:none}#buch:hover small{color:inherit}
+#flugbuch{width:min(800px,calc(100vw - 2*var(--edge)));padding:26px 30px}#flugbuch h3{margin:0 0 10px;font:650 13px Inter}#buchZu{position:sticky;float:right;top:0;right:auto;margin:-8px -12px 0 12px;z-index:1}
+.buchKopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 16px}.buchKopf h2{font-size:44px;margin:0}
+#buchArt{display:flex;gap:6px}#buchArt button{height:34px;padding:0 13px;font-size:13px}
+#buchKacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#buchKacheln div{display:flex;flex-direction:column;gap:4px;padding:13px 14px;border-radius:10px;background:#1a242b}
+#buchKacheln strong{font:33px/1 Race;white-space:nowrap}#buchKacheln span{font-size:13px}#buchKacheln small{font:11px/1.45 Mono;letter-spacing:0;text-transform:none;color:#a3afb6}
+.buchSpalten{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin:22px 0}#flugbuch p{margin:8px 0 0}#flugbuch #buchTrend{margin:-4px 0 8px}
+#buchVerlauf svg{display:block;width:100%;height:auto}#buchVerlauf text{font:10px Mono;fill:#a3afb6}#buchVerlauf line{stroke:#ffffff1c}#buchVerlauf .null{stroke:#ffffff66}
+#buchVerlauf g{cursor:pointer}#buchVerlauf .saeule{fill:var(--accent)}#buchVerlauf .offen{fill:#d9ff4340;stroke:var(--accent)}#buchVerlauf g:hover .saeule{fill:#ecff9d}
+#buchUrsachen{list-style:none;margin:0;padding:0;font-size:13px}#buchUrsachen li{display:grid;grid-template-columns:92px 1fr 24px;align-items:center;gap:10px;margin:9px 0}#buchUrsachen .leer{display:block;color:#a3afb6}
+#buchUrsachen i{height:10px;border-radius:0 4px 4px 0;background:var(--accent)}#buchUrsachen b{font:13px Mono;text-align:right}
+#buchListe td{padding:8px 0;border-top:1px solid #ffffff1c}#buchListe td:nth-child(3){font-family:Mono}#buchListe td:last-child{color:#a3afb6}
+@media(max-height:610px){
+ .flugwahl{margin-bottom:10px;gap:6px}#pause .flugwahl .picker{margin-bottom:0}#lehre{font-size:13px;margin-bottom:3px}#bilanz{font-size:11px;margin-bottom:9px}.mobile .overlay .schalter{height:36px}
+ #flugbuch{padding:16px 20px}.buchKopf{margin-bottom:11px}.buchKopf h2{font-size:32px}#buchKacheln div{padding:9px 12px}#buchKacheln strong{font-size:27px}.buchSpalten{margin:15px 0}
+}
+@media(max-width:680px){#buchKacheln{grid-template-columns:1fr 1fr}.buchSpalten{grid-template-columns:1fr}}
+
+/* Ideallinie (src/linie.js): Anzeige oben mittig im Stil der Rennanzeige (#lap), Ergebnis im Pausenbild */
+#linieHud{position:fixed;top:max(14px,3.2%);left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;min-width:250px;padding:9px 16px 10px;border-radius:10px;background:#08121dd9;backdrop-filter:blur(8px);color:#fff;text-shadow:0 1px 3px #090e14;font:12px Mono}
+#linieHud .lkopf{display:flex;justify-content:space-between;gap:18px;font:12px Mono;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+#linieHud .lkopf span:last-child{color:#c9d2d6}
+#linieHud .lwerte{display:flex;align-items:baseline;gap:15px;margin-top:4px;white-space:nowrap}
+#linieZeit{font:600 22px Mono;min-width:5.3ch}
+#linieGeist{font:600 15px Mono;min-width:7ch;color:#e9eef0}#linieGeist.vor{color:#5dff7a}#linieGeist.hinter{color:#ff6b57}
+#linieHud .lfeld{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1.05;font-size:13px}#linieHud .lfeld small{font:9px Mono;letter-spacing:1px;opacity:.6;text-transform:uppercase}
+#linieAbw.knapp{color:#ffd24a}#linieAbw.weit{color:#ff6b57}
+#linieHud .lbalken{height:3px;background:#ffffff2e;margin-top:8px}#linieHud .lbalken i{display:block;height:100%;width:0;background:var(--accent)}
+#linieWarnung{margin-top:6px;font:600 12px Inter;color:#ff8a78;text-align:center}
+#linieHud.ungueltig{box-shadow:inset 0 0 0 1px #ff6b5799}#linieHud.ungueltig .lbalken i{background:#ff6b57}
+#linieErgebnis{display:flex;align-items:center;gap:16px;margin:-14px 0 26px;max-width:min(640px,92vw)}
+#linieErgebnis .medaille{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 26px Race;color:#151a1d;background:radial-gradient(circle at 35% 30%,#fff8,#0000 45%),var(--m,#55606a);box-shadow:0 0 0 3px #ffffff1f,0 6px 18px #0007}
+#linieErgebnis .medaille.gold{--m:#f2c230}#linieErgebnis .medaille.silber{--m:#c8d3db}#linieErgebnis .medaille.bronze{--m:#cd8644}#linieErgebnis .medaille.keine{--m:#2b353d;color:#9aa6ad}
+#linieErgebnis .ltext{display:grid;gap:3px}#linieErgebnis strong{font:39px/1 Race;letter-spacing:-.3px}#linieErgebnis span{font:13px Mono;color:#e6ecef}#linieErgebnis small{font:12px Mono;color:var(--accent);letter-spacing:.5px;text-transform:none;opacity:1}
+#linieErgebnis:not(.ziel) strong{font-size:26px}
+body[data-state=fly]:has(#linieHud:not([hidden])) #warning{top:max(12%,118px)}
+.mobile #linieHud{top:max(8px,env(safe-area-inset-top));padding:5px 12px 6px;min-width:0}
+.mobile #linieZeit{font-size:17px}.mobile #linieGeist{font-size:13px}.mobile #linieHud .lwerte{gap:10px;margin-top:2px}.mobile #linieHud .lkopf{font-size:9px}.mobile #linieHud .lbalken{margin-top:4px}.mobile #linieWarnung{margin-top:3px;font-size:10px}
+@media(max-height:610px){#linieErgebnis{margin:0 0 8px;gap:12px}#linieErgebnis .medaille{width:44px;height:44px;font-size:20px}#linieErgebnis strong{font-size:28px}#linieErgebnis span,#linieErgebnis small{font-size:11px}}
+
+/* Duell (src/duell/oberflaeche.js): Knopf im Gebietsmenü, Lobby wie Setup und Flugbuch, Anzeige im Flug, Ergebnis im Pausenbild. Alles bleibt verborgen,
+   bis das Duell im Setup eingeschaltet ist; die Anzeige im Flug gibt es nur im Flug */
+#duellKnopf{height:48px;padding:0 16px;gap:8px;background:#091319dd;font:600 14px Inter}
+#duellKnopf svg{width:18px;height:18px;color:var(--accent)}#duellKnopf:hover svg{color:inherit}
+#pilot{width:min(220px,58%);padding:7px 9px;font:13px Inter;color:#fff;background:#0b1217;border:1px solid #555;border-radius:5px}#pilot::placeholder{color:#7d8a91}
+/* 16 px: bei kleinerer Schrift vergrößert iOS beim Tippen die ganze Seite */
+.mobile #pilot{font-size:16px;padding:5px 9px}
+#duellHinweis{margin:10px 0 0}
+#duellLobby{width:min(760px,calc(100vw - 2*var(--edge)));padding:24px 28px 22px}
+#duellSchliessen{position:absolute;right:16px;top:16px;padding:0;width:40px;height:40px}
+.duellKopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px;margin:0 52px 0 0}.duellKopf h2{font-size:48px;margin:0}
+#duellStatus{margin:0;font:12px/1.45 Mono;letter-spacing:.4px;color:#cdd3d6}
+#duellStatus:before{content:"";display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#a3afb6;vertical-align:1px}
+#duellStatus.suchen:before{background:#ffb02e;animation:duellPuls 1.4s ease-in-out infinite}#duellStatus.verbunden:before{background:#5dff7a}#duellStatus.wackelt:before{background:#ffd24a}
+/* Laden: verbunden (grün), aber es tut sich noch etwas (pulsiert) */
+#duellStatus.laden:before{background:#5dff7a;animation:duellPuls 1.4s ease-in-out infinite}
+#duellStatus.fehler{color:#ff8a78}#duellStatus.fehler:before{background:#ff6b57}
+@keyframes duellPuls{50%{opacity:.25}}
+.duellSpalten{display:grid;grid-template-columns:1fr 1.3fr;gap:14px 32px;margin-top:16px}
+.duellSpalten h3{margin:0 0 8px;font:11px Mono;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+#duellGegner{display:grid;gap:6px}#duellGegner .schalter,#duellGeraete .schalter{justify-content:flex-start}
+#duellGeraete{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#duellGeraete p,#duellBotDrohne{margin:0;font-size:12px;line-height:1.45;color:#a3afb6}
+#duellBotDrohne{margin-top:12px}#duellBotDrohne b{font-weight:650;color:#fff}
+/* Stärke des Übungsgegners: vier gleich breite Knöpfe ohne Punkt, darunter eine Zeile, was die Stufe tut. Sie passt in einer Zeile in die linke Spalte, quer ab
+   844 × 390; auf 812 × 375 erst mit der breiteren linken Spalte für niedrige Höhen (unten, höchstens 380 px) */
+#duellStaerke{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}#duellStaerke .schalter{justify-content:center;text-align:center;padding:0 6px}#duellStaerke .schalter:before{display:none}
+#duellStaerke[hidden],#duellStaerkeText[hidden]{display:none}
+#duellStaerkeText{margin:6px 0 0;font-size:12px;line-height:1.45;color:#a3afb6}
+.duellSpalten .choice{margin-top:8px;min-height:40px;gap:12px}.duellSpalten h3+.choice{margin-top:0}
+#duellModus{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:64%}
+#duellLobby select{height:40px;width:64%;max-width:none;padding:0 10px;font:600 14px Inter;color:#fff;background:#0b1217;border:1px solid #ffffff36;border-radius:8px}#duellLobby option{background:#121c22}
+#duellLobby .duellFuss{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1f;gap:14px}
+/* Unten links: Bereitschaft, darunter leise die Abzugszeile im Gefecht bzw. „Steuerung verbinden“ (gelb); zwei Zeilen passen neben den Knopf */
+.duellLage{display:grid;gap:3px;min-width:0}
+#duellBereitschaft,#duellTipp{font:12px/1.4 Mono;letter-spacing:.4px;color:#cdd3d6}#duellTipp{color:#a3afb6}#duellTipp.warnung{color:#ffd24a}#duellBereit{min-width:160px}
+/* Anzeige oben Mitte im Stil von #linieHud. Rennen: „Ring 7/23“ über Zeit, Platz und Abstand; Gefecht: „DU 2 : 1 ANNA“ über der Restzeit.
+   Zwei Zeilen statt einer: Mit der längsten Statuszeile links (7″ Long Range) und den Flugknöpfen rechts bleiben auf dem iPhone quer gut 230 px */
+#duellHud{position:fixed;top:max(14px,3.2%);left:50%;transform:translateX(-50%);z-index:3;display:grid;align-items:baseline;gap:3px 12px;padding:8px 16px 9px;border-radius:10px;background:#08121dd9;backdrop-filter:blur(8px);color:#fff;text-shadow:0 1px 3px #090e14;font:12px Mono;white-space:nowrap;pointer-events:none}
+#duellHud i{display:none}
+#duellHud.rennen{grid-template-columns:auto auto auto;grid-template-areas:"ring ring nach" "zeit platz abstand"}
+/* Nachzeit nach dem ersten Zieleinlauf („noch 0:27“), rechts in der oberen Zeile; die letzten 10 s rot */
+#duellHud .dNach{grid-area:nach;justify-self:end;font:12px Mono;letter-spacing:1.2px;text-transform:uppercase;color:#ffd24a}#duellHud .dNach.knapp{color:#ff8a78}
+#duellHud.gefecht{grid-template-columns:auto auto auto;grid-template-areas:"ich stand er" "rest rest rest";justify-items:center}
+#duellHud .dRing,#duellHud .dIch,#duellHud .dEr{font:12px Mono;letter-spacing:1.2px;text-transform:uppercase}
+#duellHud .dRing{grid-area:ring;color:var(--accent)}
+#duellHud .dZeit{grid-area:zeit;font:600 22px Mono;min-width:5.3ch}
+#duellHud .dPlatz{grid-area:platz;font:600 24px/1 Race;color:#e9eef0}#duellHud .dPlatz.vorn{color:var(--accent)}
+#duellHud .dAbstand{grid-area:abstand;font:600 15px Mono;min-width:6ch;text-align:right;color:#e9eef0}#duellHud .vor{color:#5dff7a}#duellHud .hinter{color:#ff6b57}
+#duellHud .dIch{grid-area:ich;color:var(--accent)}#duellHud .dEr{grid-area:er;color:#ff6b57;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#duellHud .dStand{grid-area:stand;font:600 24px Mono;letter-spacing:-.5px}
+#duellHud .dRest{grid-area:rest;font:12px Mono;color:#c9d2d6}#duellHud .dRest.knapp{color:#ffd24a}
+#duellHud:not([hidden])~#hud #cameraTilt,#duellHud:not([hidden])~#hud #shortcuts{display:none}
+/* Warnzeile und Kartenrand oben rücken unter die Anzeige, wie bei #linieHud */
+body[data-state=fly]:has(#duellHud:not([hidden])) :is(#warning,#rand.oben){top:max(12%,118px)}
+.mobile #duellHud{top:max(8px,env(safe-area-inset-top));padding:5px 12px 6px;gap:1px 10px}
+.mobile #duellHud .dRing,.mobile #duellHud .dNach,.mobile #duellHud .dIch,.mobile #duellHud .dEr{font-size:9px}.mobile #duellHud .dZeit{font-size:17px}.mobile #duellHud .dPlatz{font-size:19px}
+.mobile #duellHud .dAbstand{font-size:13px}.mobile #duellHud .dStand{font-size:19px}.mobile #duellHud .dRest{font-size:10px}
+/* Schild und Hitze unten rechts, dort ist im Flug frei. Die Füllung ändert nur transform */
+#duellSchild,#duellHitze{position:fixed;right:var(--edge);width:150px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 8px;pointer-events:none;font:11px Mono;letter-spacing:1px;text-transform:uppercase;color:#e9eef0;text-shadow:0 1px 4px #000,0 1px 8px #000}
+#duellHitze{bottom:7%}#duellSchild{bottom:calc(7% + 36px)}
+#duellSchild b,#duellHitze b{font:600 14px Mono;letter-spacing:0}
+#duellSchild i,#duellHitze i{grid-column:1/-1;height:5px;background:#1f272cb0;overflow:hidden;border-radius:1px}
+#duellSchild u,#duellHitze u{display:block;height:100%;background:var(--accent);transform-origin:0 50%;will-change:transform}
+#duellSchild.knapp u{background:#ffd24a}#duellSchild.rot u{background:#ff6b57}#duellSchild.rot b{color:#ff8a78}#duellSchild.schutz u{background:#63efef;animation:duellPuls .5s steps(2) infinite}#duellSchild.wrack{opacity:.55}
+#duellHitze u{background:#ffb02e}#duellHitze.warm u{background:#ff8a3d}#duellHitze.heiss{color:#ff8a78}#duellHitze.heiss u{background:#ff6b57;animation:duellPuls .4s steps(2) infinite}
+.mobile #duellSchild,.mobile #duellHitze{width:128px;gap:2px 8px;font-size:10px}.mobile #duellSchild b,.mobile #duellHitze b{font-size:12px}
+.mobile #duellHitze{bottom:max(11px,env(safe-area-inset-bottom))}.mobile #duellSchild{bottom:calc(max(11px,env(safe-area-inset-bottom)) + 32px)}
+/* Gegner in der Farbe seines Leuchthofs (src/duell/gegner.js): hohle Raute, damit das Fadenkreuz auch auf ihm sichtbar bleibt, Name und Abstand darüber.
+   Nicht im Bild: Pfeil am Rand in seiner Richtung wie #bearing */
+#duellMarke,#duellPfeil{position:fixed;left:0;top:0;z-index:2;pointer-events:none;will-change:transform;color:#ff6b57}
+#duellMarke i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border:2px solid currentColor;transform:rotate(45deg);box-shadow:0 0 0 1px #0a121899,inset 0 0 0 1px #0a121866}
+#duellMarke b,#duellPfeil b{position:absolute;display:flex;align-items:center;gap:6px;padding:2px 7px;border-radius:5px;background:#0a1218cc;color:#fff;font:600 11px/15px Mono;white-space:nowrap}
+/* Pause und Schutz des Gegners: farbiges Schild hinter Name und Abstand (Schutz türkis wie der eigene Schild im Schutz).
+   Maße und Deckkraft ausdrücklich: Die allgemeine Regel für em (Trennstrich der Überzeilen) macht es sonst 36 × 1 px */
+#duellMarke em,#duellPfeil em{width:auto;height:auto;opacity:1;margin-right:-3px;padding:0 5px;border-radius:3px;font:700 10px/14px Mono;font-style:normal;letter-spacing:.8px;text-transform:uppercase;color:#0a1218;background:#ffd24a}
+#duellMarke em.schutz,#duellPfeil em.schutz{background:#63efef}
+#duellMarke b{left:0;bottom:20px;transform:translateX(-50%)}#duellMarke.links b{transform:translateX(-14px)}#duellMarke.rechts b{transform:translateX(calc(14px - 100%))}
+#duellMarke .sb{position:absolute;left:-18px;bottom:14px;width:36px;height:3px;background:#0a1218b3;overflow:hidden}#duellMarke .sb span{display:block;height:100%;background:currentColor;transform-origin:0 50%}
+#duellMarke.unten b{bottom:auto;top:20px}#duellMarke.unten .sb{bottom:auto;top:14px}
+#duellPfeil svg{position:absolute;left:-14px;top:-14px;width:28px;height:28px;fill:currentColor;filter:drop-shadow(0 1px 4px #071116)}
+#duellPfeil b{left:20px;top:-10px}#duellPfeil.links b{left:auto;right:20px}
+/* Über dem Fadenkreuz, nicht darauf: Zielen geht schon während des Zählens */
+#duellCountdown{position:fixed;left:50%;bottom:calc(50% + 22px);transform:translateX(-50%);z-index:4;pointer-events:none;font:clamp(96px,28vh,200px)/.8 Race;text-transform:uppercase;color:#fff;text-shadow:0 4px 24px #000a,0 1px 3px #000}
+#duellCountdown.los{color:var(--accent)}
+/* Knapp unter dem Fadenkreuz: Darüber steht beim Treffer die Beschriftung der Marke, weiter unten der Randpfeil, wenn der Gegner hinten ist */
+#duellMeldung{position:fixed;left:50%;top:calc(50% + 22px);transform:translateX(-50%);z-index:4;max-width:min(560px,60vw);padding:7px 15px;border-radius:8px;background:#0a1218e0;color:#fff;font:650 16px/20px Inter;text-align:center;pointer-events:none}
+#duellMeldung.gut{color:var(--accent)}#duellMeldung.schlecht{color:#ff8a78}.mobile #duellMeldung{font-size:14px;line-height:18px;padding:6px 12px}
+body:not([data-state=fly]) :is(#duellHud,#duellMarke,#duellPfeil,#duellCountdown,#duellMeldung,#duellSchild,#duellHitze,#duellZiel,#duellTreffer,#duellGetroffen){display:none}
+/* Gefecht: Fadenkreuz in allen Ansichten (geschossen wird zur Bildmitte), Treffermarke darum, roter Bildrand bei eigenem Treffer; 40 px, die Meldung beginnt 22 px unter der Mitte */
+#duellZiel,#duellTreffer{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:3;pointer-events:none}
+#duellZiel svg,#duellTreffer svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+#duellZiel svg{stroke:#ffffffd9;stroke-width:1.5;filter:drop-shadow(0 0 1.2px #000c)}#duellZiel .punkt{fill:#fff;stroke:none}
+#duellTreffer{opacity:0}#duellTreffer svg{stroke:#fff;stroke-width:2.6;filter:drop-shadow(0 0 2px #000)}#duellTreffer.abschuss svg{stroke:#ff6b57;stroke-width:3.2}
+#duellGetroffen{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,#ff3b2a00 45%,#ff3b2a70 78%,#ff3b2ac8 100%)}
+/* Pausenbild im Duell (body.duell setzt der Zusammenbau): kein Neustart, kein Rückspulen, kein Drohnenwechsel (.picker mit #pauseProfile), kein Setup, keine Übungswerte */
+body.duell #pause :is(#restart,#rewind,#retryGate,#adjust,.stats,#lehre,#bilanz,#runResult,#linieErgebnis),body.duell #pause .flugwahl .picker{display:none}
+/* Ergebnis: eigener Titel und Tabelle statt „Ziel!“, Weiterfliegen und Flughilfen; „Fluggebiet“ bleibt als Weg zurück ins Menü */
+#pause:has(#duellErgebnis:not([hidden])) :is(#reason,#paused,.stats,#lehre,#bilanz,#lost,#runResult,#linieErgebnis,.flugwahl,#resume,#restart,#rewind,#retryGate,#adjust){display:none}
+#duellErgebnis{display:grid;justify-items:center;gap:4px;margin:0 0 14px;max-width:min(640px,92vw)}
+#duellErgebnis .dTitel{font:clamp(54px,7vw,110px)/.93 Race;text-transform:uppercase;letter-spacing:-.024em;text-shadow:0 4px 18px #13192135;margin:4px 0 8px;text-align:center}
+#duellErgebnis.sieg .dTitel{color:var(--accent)}
+#duellErgebnis table{width:auto;min-width:min(440px,86vw);font:14px Mono;margin:0 0 6px}
+#duellErgebnis td{padding:8px 12px;border-bottom:1px solid #ffffff22;white-space:nowrap}
+#duellErgebnis td.platz{font:600 20px Race;color:#a3afb6;width:2.4em}#duellErgebnis td.name{font:650 15px Inter;width:100%}
+#duellErgebnis tr.du td.platz,#duellErgebnis tr.du td.name{color:var(--accent)}
+#duellErgebnis td.wert{font:600 16px Mono;text-align:right}#duellErgebnis td.abstand{color:#ff8a78;text-align:right}
+#duellErgebnis .row{margin-top:10px}
+#duellErgebnis .dGetrennt{margin:4px 0 0;font:12px Mono;letter-spacing:.4px;color:#a3afb6}
+@media(max-width:680px){.duellSpalten{grid-template-columns:1fr}}
+@media(max-height:610px){
+ #duellKnopf{height:36px;padding:0 10px;font-size:12px}#duellKnopf svg{width:15px;height:15px}
+ #duellLobby{padding:14px 20px}.duellKopf h2{font-size:34px}.duellSpalten{margin-top:10px;gap:10px 26px}#duellLobby .duellFuss{margin-top:10px;padding-top:9px}
+ /* vier Zeilen „Runde“: so passt die Lobby gegen ein iPhone auch auf 812 × 375 (iPhone 12 mini quer) ohne Blättern; mit Übungsgegner erst mit den Regeln
+    für höchstens 380 px Höhe (unten) */
+ .duellSpalten .choice{margin-top:6px}#duellGegner,#duellGeraete,#duellStaerke{gap:6px}#duellGeraete,#duellBotDrohne,#duellStaerke{margin-top:10px}#duellStaerkeText{margin-top:6px}
+ #duellErgebnis{gap:2px;margin-bottom:6px}#duellErgebnis .dTitel{font-size:42px;margin:3px 0 4px}#duellErgebnis td{padding:5px 10px}#duellErgebnis td.platz{font-size:17px}
+ #duellErgebnis td.name{font-size:13px}#duellErgebnis td.wert{font-size:14px}#duellErgebnis .row{margin-top:6px}
+}
+/* Höchstens 380 px hoch (iPhone 12/13 mini quer, 812 × 375): Mit Übungsgegner wäre die linke Spalte 9 px höher als „Runde“, und „Wie bisher: fliegt die Linie,
+   schießt nur geradeaus“ (280 px) bräche bei Rand 59 in der Spalte (272 px) um. Engere Abstände unter dem Übungsgegner machen sie nicht höher als „Runde“,
+   die breitere linke Spalte (285 statt 272 px) hält die Zeile in allen vier Stufen einzeilig; Modus und Auswahlfelder bleiben so breit wie vorher (227 px,
+   „DJI FPV · Normal · 97 km/h“ braucht 180 px). Die Lobby passt dort ohne Blättern, und ihre Höhe springt weder beim Wechsel der Stufe noch beim Wechsel
+   zwischen iPhone und Übungsgegner. Mit einer Spalte (667 × 375) gelten nur die engeren Abstände, dort blättert die Lobby ohnehin. Ab 390 px Höhe (iPhone 12 Pro,
+   iPhone 16) bleibt alles wie oben */
+@media(max-height:380px){#duellBotDrohne,#duellStaerke{margin-top:6px}#duellStaerkeText{margin-top:4px}}
+@media(max-height:380px) and (min-width:681px){.duellSpalten{grid-template-columns:1fr 1.2fr}#duellModus,#duellLobby select{width:66.5%}}
+@media(max-width:570px){#duellKnopf{height:40px}}
+@media(prefers-reduced-motion:reduce){#duellStatus.suchen:before,#duellStatus.laden:before,#duellSchild.schutz u,#duellHitze.heiss u{animation:none}}

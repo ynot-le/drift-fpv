@@ -1,0 +1,116 @@
+{
+ "altbau": {
+  "breite_m": 17.0,
+  "hoehe_m": 15.6,
+  "achsen": 5,
+  "geschosse": 4
+ },
+ "platte": {
+  "breite_m": 18.0,
+  "hoehe_m": 16.8,
+  "achsen": 6,
+  "geschosse": 6
+ },
+ "glas": {
+  "breite_m": 18.0,
+  "hoehe_m": 17.5,
+  "achsen": 12,
+  "geschosse": 5
+ },
+ "stein": {
+  "breite_m": 17.5,
+  "hoehe_m": 17.5,
+  "achsen": 5,
+  "geschosse": 5
+ },
+ "band": {
+  "breite_m": 18.9,
+  "hoehe_m": 17.5,
+  "achsen": 14,
+  "geschosse": 5
+ },
+ "ziegel": {
+  "breite_m": 16.5,
+  "hoehe_m": 14.4,
+  "achsen": 5,
+  "geschosse": 4
+ },
+ "klassik": {
+  "breite_m": 17.6,
+  "hoehe_m": 16.2,
+  "achsen": 4,
+  "geschosse": 3
+ },
+ "raster": {
+  "breite_m": 17.4,
+  "hoehe_m": 17.5,
+  "achsen": 6,
+  "geschosse": 5
+ },
+ "rathaus": {
+  "breite_m": 16.8,
+  "hoehe_m": 18.0,
+  "achsen": 4,
+  "geschosse": 3
+ },
+ "kirche": {
+  "breite_m": 12.0,
+  "hoehe_m": 14.0,
+  "achsen": 2,
+  "geschosse": 1
+ },
+ "bogen": {
+  "breite_m": 18.0,
+  "hoehe_m": 9.0,
+  "achsen": 2,
+  "geschosse": 1
+ },
+ "laden": {
+  "breite_m": 12.0,
+  "hoehe_m": 12.0,
+  "achsen": 3,
+  "geschosse": 3
+ },
+ "eingang": {
+  "breite_m": 12.0,
+  "hoehe_m": 12.0,
+  "achsen": 3,
+  "geschosse": 3
+ },
+ "dom": {
+  "breite_m": 15.0,
+  "hoehe_m": 44.0,
+  "achsen": 2,
+  "geschosse": 1
+ },
+ "parkinn": {
+  "breite_m": 15.0,
+  "hoehe_m": 14.4,
+  "achsen": 10,
+  "geschosse": 5
+ },
+ "behrens": {
+  "breite_m": 29.7,
+  "hoehe_m": 18.0,
+  "achsen": 9,
+  "geschosse": 5
+ },
+ "kaufhaus": {
+  "breite_m": 24.0,
+  "hoehe_m": 16.8,
+  "achsen": 4,
+  "geschosse": 3
+ },
+ "rohbau": {
+  "breite_m": 28.8,
+  "hoehe_m": 18.5,
+  "achsen": 4,
+  "geschosse": 5
+ },
+ "schaufenster": {
+  "breite_m": 12.0,
+  "hoehe_m": 12.0,
+  "achsen": 3,
+  "geschosse": 3
+ }
+}
