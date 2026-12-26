@@ -34,6 +34,7 @@ import * as Linie from "./linie.js";
 import * as Parcours from "./parcours.js";
 import * as Belegung from "./belegung.js";
 import * as Duell from "./duell/index.js";
+import * as Pad from "./gamepad.js";
 var M0 = typeof window < "u" && !!(window.driftApp || navigator.maxTouchPoints > 0 || matchMedia("(pointer:coarse)").matches),
   V8 = class {
     // b liefert die Stick-Belegung aus dem Setup (src/belegung.js). phys = Stickstellung je Kanal [links ←→, links ↑↓, rechts ←→, rechts ↑↓], axes = [Gieren, Schub, Rollen, Nicken]
@@ -71,8 +72,18 @@ function Ne(i, b) {
       }),
       window.webkit?.messageHandlers?.drift?.postMessage("ready");
   else {
-    let n = new EventSource("./input");
+    // Am Mac zusätzlich PS5-Controller und andere Gamepads über den Browser (src/gamepad.js). Solange eins verbunden ist, hat es Vorrang wie in der App
+    // (ios/App.swift): Werte und Abbrüche von /input (RC-N1 über tools/mac/start.py, ohne sie etwa jede Sekunde null) löschen und überschreiben es nicht
+    let g = Pad.starten({
+        signal: t,
+        status: (r) => {
+          let s = document.getElementById("accessory");
+          s && (s.textContent = r);
+        },
+      }),
+      n = new EventSource("./input");
     (n.onmessage = (s) => {
+      if (g.verbunden()) return;
       let r;
       try {
         r = JSON.parse(s.data);
@@ -82,7 +93,7 @@ function Ne(i, b) {
       if (!Array.isArray(r)) return e.clear();
       t(r[0], r[1]);
     }),
-      (n.onerror = () => e.clear());
+      (n.onerror = () => g.verbunden() || e.clear());
   }
   return e;
 }
@@ -110861,7 +110872,7 @@ function Ko(i) {
     }
   }
 }
-// Name eines Gamepads aus der Statuszeile der iPhone-App (ios/GamepadLink.swift meldet „PS5-Controller · verbunden“), sonst null: dann ist es die RC-N1
+// Name eines Gamepads aus der Statuszeile (ios/GamepadLink.swift in der App, am Mac src/gamepad.js melden „PS5-Controller · verbunden“), sonst null: dann ist es die RC-N1
 function Pe() {
   let t = document.getElementById("accessory")?.textContent ?? "";
   return / \xB7 verbunden/.test(t) && !/^RC/.test(t) ? t.split(" \xB7 ")[0] : null;

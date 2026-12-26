@@ -42,6 +42,11 @@ const sammeln = (ordner, vor = '') => !fs.existsSync(ordner) ? [] : fs.readdirSy
     bundle: true, format: 'iife', minify: !process.argv.includes('--lesbar'), target: ['es2022', 'safari17'],
     charset: 'utf8', legalComments: 'eof', nodePaths: [path.join(root, 'node_modules')], logLevel: 'warning'
   });
+  // Gamepad am Mac auch in der Flugschule (web/school.js liest window.DriftPad): dasselbe Modul wie im Spiel als eigenes kleines Bündel
+  await esbuild.build({
+    entryPoints: [path.join(root, 'src/gamepad.js')], outfile: path.join(site, 'gamepad.js'), globalName: 'DriftPad',
+    bundle: true, format: 'iife', minify: !process.argv.includes('--lesbar'), target: ['es2022', 'safari17'], charset: 'utf8', logLevel: 'warning'
+  });
   // Nur Dateien, die das Spiel lesen kann. inhalt.json sagt dem Spiel, was da ist, ohne 404-Versuche.
   // --assets=<ordner> legt einen Zwischenstand darüber, ohne assets/ anzufassen.
   const ordner = [path.join(root, 'assets'), ...process.argv.filter(a => a.startsWith('--assets=')).map(a => a.slice(9))], herkunft = {};

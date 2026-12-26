@@ -1,6 +1,7 @@
 // Flugschule (web/school.js): Signal vom RC-N1 (5 Werte, ab dem ersten Tastendruck 6 mit Kennung 64) und vom PS5-Controller (6 Werte, 6. = Tastenbits seit dem Duell)
 // wird angenommen, 4 Werte ebenso, mehr als 6 oder Unsinn nicht. Ohne Browser: die Signalklasse wird aus dem fertigen Bündel gelesen.
 // Dazu die Signalklasse des Spiels (V8 in src/game.js, DJI-Abzug 25.12.): tasten = 6. Wert & 63, die Kennung 64 der RC-N1 fällt dort weg und bleibt in raw.
+// Am Mac: zl() mit Gamepad über window.DriftPad (site/gamepad.js aus src/gamepad.js): Vorrang vor /input, Name für die Anzeige, in der App unverändert.
 // Aufruf: node test/flugschule_signal.cjs
 const fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'web', 'school.js'), 'utf8');
@@ -47,4 +48,30 @@ tasten('PS5-Controller, R1 (1) → Abzug', [1024, 1024, 1024, 1024, 1024, 1], { 
 tasten('PS5-Controller, alle Tasten (63) → Bits unverändert', [1024, 1024, 1024, 1024, 1024, 63], { da: true, tasten: 63 });
 tasten('PS5-Controller, keine Taste (0)', [1024, 1024, 1024, 1024, 1024, 0], { da: true, tasten: 0, werte: 6 });
 tasten('wieder 5 Werte → keine Tasten', [1024, 1024, 1024, 1024, 1024], { da: true, tasten: 0, werte: 5 });
+// ---------- Mac: zl() aus web/school.js, ausgeschnitten wie Qa, mit nachgestelltem DriftPad und EventSource
+const zv = src.indexOf('function zl('); let zt = 0, zb = src.indexOf('{', zv);
+if (zv < 0) { console.log('FEHLER zl in web/school.js nicht gefunden'); process.exit(1); }
+for (let k = zb; k < src.length; k++) { if (src[k] === '{') zt++; else if (src[k] === '}') { zt--; if (!zt) { zb = k + 1; break; } } }
+const ja = (name, gut, ist) => { if (gut) { ok++; console.log('OK Mac: ' + name); } else { fehler++; console.log('FEHLER Mac: ' + name + ': ' + JSON.stringify(ist)); } };
+const zlMit = fenster => {
+  const quellen = [], ES = class { constructor(u) { this.url = u; quellen.push(this); } }, weg = [];
+  const doc = { body: { classList: { toggle() {} } }, getElementById: () => null };
+  const zl = new Function('window', 'document', 'EventSource', 'Kh', 'Qa', 'return (' + src.slice(zv, zb) + ');')(fenster, doc, ES, false, Qa);
+  return { s: zl(() => weg.push(1)), quellen, weg, fenster };
+};
+let padDa = false, pOpt = null;
+const m = zlMit({ DriftPad: { starten: o => { pOpt = o; return { verbunden: () => padDa }; } } }), es = m.quellen[0], sse = d => es.onmessage({ data: JSON.stringify(d) });
+const rc5 = [1024, 1300, 1024, 1024, 1024];
+ja('Gamepad-Abfrage gestartet, EventSource auf ./input', !!pOpt && es?.url === './input', { pOpt: !!pOpt, url: es?.url });
+sse([rc5, 60]); const r1 = m.s.ready(); sse(null); const r2 = m.s.ready();
+ja('ohne Gamepad wie bisher: RC-N1 gilt, null löscht (Pause)', r1 && !r2 && m.weg.length === 1, { r1, r2, weg: m.weg.length });
+padDa = true; pOpt.status('PS5-Controller \u00b7 verbunden'); pOpt.signal([1024, 1024, 1024, 1024, 1024, 0], 60); sse(null); es.onerror(); sse([rc5, 60]);
+ja('mit Gamepad: frei, Name PS5-Controller; null, Fehler und RC-N1-Werte von /input ändern nichts', m.s.ready() && m.s.name === 'PS5-Controller' && m.weg.length === 1 && m.s.raw?.length === 6,
+  { da: m.s.ready(), name: m.s.name, weg: m.weg.length, raw: m.s.raw });
+padDa = false; pOpt.status(''); pOpt.signal(null, 0); const r3 = m.s.ready(); sse([rc5, 60]);
+ja('Gamepad getrennt: einmal Pause, Name leer, danach gilt wieder die RC-N1', !r3 && m.weg.length === 2 && m.s.name === '' && m.s.ready(), { r3, weg: m.weg.length, name: m.s.name });
+const ohne = zlMit({}); ohne.quellen[0].onmessage({ data: JSON.stringify([rc5, 60]) });
+ja('ohne gamepad.js (Seite direkt aus web/): wie bisher nur /input', ohne.s.ready() && ohne.quellen.length === 1, { quellen: ohne.quellen.length });
+let gestartet = 0; const app = zlMit({ driftApp: true, DriftPad: { starten: () => { gestartet++; return { verbunden: () => true }; } } });
+ja('in der App: keine Abfrage im Browser, kein EventSource, driftSignal wie bisher', !gestartet && !app.quellen.length && typeof app.fenster.driftSignal === 'function', { gestartet, quellen: app.quellen.length });
 console.log(fehler ? 'FEHLER: ' + fehler : 'ALLES OK', '(' + ok + ' OK)'); process.exit(fehler ? 1 : 0);

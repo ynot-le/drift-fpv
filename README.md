@@ -1,6 +1,6 @@
 # DRIFT FPV
 
-Ein FPV-Flugsimulator an echten Orten. Berlin-Mitte, der Teufelsberg, die Cinque Torri, der Landschaftspark Duisburg-Nord und der Paria Canyon sind aus offenen Geodaten nachgebaut: amtliche Höhen-, Luftbild- und Gebäudedaten, Satellitenbilder und ein Fotogrammetrie-Scan. Geflogen wird mit der Fernsteuerung DJI RC-N1 (am iPhone oder Mac) oder mit einem Gamepad (nur in der iPhone-App). Ohne eines davon lassen sich nur die Menüs öffnen.
+Ein FPV-Flugsimulator an echten Orten. Berlin-Mitte, der Teufelsberg, die Cinque Torri, der Landschaftspark Duisburg-Nord und der Paria Canyon sind aus offenen Geodaten nachgebaut: amtliche Höhen-, Luftbild- und Gebäudedaten, Satellitenbilder und ein Fotogrammetrie-Scan. Geflogen wird am iPhone und am Mac mit der Fernsteuerung DJI RC-N1 oder mit einem Gamepad wie dem PS5-Controller. Ohne eines davon lassen sich nur die Menüs öffnen.
 
 ![FPV-Ansicht in Berlin-Mitte mit Fernsehturm und Fluganzeige](bilder/02-berlin-fernsehturm.jpg)
 
@@ -106,7 +106,7 @@ Ideallinien gibt es auf sechs Karten, zusammen zwölf:
 
 ### Duell
 
-Schalte im **Setup** den Schalter **Duell mit zweitem iPhone** ein. Dann erscheint im Menü der Knopf **Duell**.
+Schalte im **Setup** den Schalter **Duell mit zweitem iPhone** ein. Dann erscheint im Menü der Knopf **Duell**. Am Mac spielst du gegen den Übungsgegner.
 
 - **Gegner:**
   - Ein zweites iPhone in der Nähe. Bei beiden muss WLAN an sein. Die iPhones verbinden sich direkt, ohne Internet und ohne Server, und brauchen dieselbe Version des Spiels (sonst zeigt die Lobby „Anderer Spielstand“).
@@ -114,7 +114,9 @@ Schalte im **Setup** den Schalter **Duell mit zweitem iPhone** ein. Dann erschei
 - **Rennen:** Beide fliegen dieselbe Strecke und starten gemeinsam. Wer zuerst im Ziel ist, gewinnt.
 - **Gefecht:** Es gibt eine Bordwaffe mit Leuchtspur und einen Schild. Punkte gibt es für Abschüsse, und stürzt eine Drohne ab, bekommt der Gegner einen Punkt. Eine Runde endet bei 5 Punkten oder nach 3 Minuten.
 
-![Gefecht gegen den Übungsgegner](bilder/10-duell.jpg)
+![Gefecht gegen den Übungsgegner in Duisburg-Nord mit Leuchtspuren und Trefferring](bilder/10-duell.jpg)
+
+![Duell-Lobby mit Gegner, Stärke, Modus, Gebiet, Strecke und Drohne](bilder/10b-duell-lobby.jpg)
 
 ## Steuerung
 
@@ -135,22 +137,26 @@ Schalte im **Setup** den Schalter **Duell mit zweitem iPhone** ein. Dann erschei
 | Rechts ← → | Rollen |
 | Kamerarad | Blick hoch und runter |
 
-**Schießen im Duell:**
+### Gamepad
 
-- Am iPhone schießen die hinteren Tasten (Fn, Foto/Video) und der Auslöser oben rechts. Bis du eine dieser Tasten zum ersten Mal drückst, schießt die Drohne von selbst, sobald der Gegner im Fadenkreuz ist. Das gilt auch nach jedem neuen Verbinden.
-- Am Mac kommen die Tasten der RC-N1 nicht an. Dort schießt die Taste **F**, und die Drohne schießt zusätzlich von selbst.
-- Mit **Setup › Autofeuer** schießt sie immer auch von selbst.
-
-### Gamepad (nur in der iPhone-App)
-
-- Unterstützt werden über Apples GameController-Schnittstelle PS5-Controller (DualSense) sowie PS4-, Xbox- und MFi-Controller. Koppeln in den iOS-Einstellungen unter Bluetooth.
+- **Am iPhone:** Unterstützt werden über Apples GameController-Schnittstelle PS5-Controller (DualSense) sowie PS4-, Xbox- und MFi-Controller. Koppeln in den iOS-Einstellungen unter Bluetooth.
+- **Am Mac:** Kopple den PS5-Controller in den Systemeinstellungen unter Bluetooth. Halte dazu die PS-Taste und die Create-Taste gedrückt, bis die Lichtleiste blinkt. Oder schließe ihn mit einem USB-C-Datenkabel an. Der Browser sieht den Controller erst, wenn du im Spiel eine Taste daran drückst, am besten Kreuz: Die PS-Taste öffnet am Mac je nach Einstellung das Launchpad. Unter **Steuerung** steht dann „PS5-Controller · verbunden“. Andere Controller mit Standardbelegung, etwa von PS4 oder Xbox, sollten ebenso gehen.
 - Die Sticks folgen der Stick-Belegung im Setup.
 - R2 oder Steuerkreuz hoch hebt den Blick, L2 oder Steuerkreuz runter senkt ihn. R1 ist der Abzug im Duell.
 - Solange ein Gamepad verbunden ist, hat es Vorrang vor der RC-N1.
 
+![Fenster Steuerung am Mac mit verbundenem PS5-Controller und den Stickwerten](bilder/14-ps5-controller.jpg)
+
+### Schießen im Duell
+
+- **RC-N1 am iPhone:** Es schießen die hinteren Tasten (Fn, Foto/Video) und der Auslöser oben rechts. Bis du eine dieser Tasten zum ersten Mal drückst, schießt die Drohne von selbst, sobald der Gegner im Fadenkreuz ist. Das gilt auch nach jedem neuen Verbinden.
+- **RC-N1 am Mac:** Ihre Tasten kommen dort nicht an. Es schießt die Taste **F**, und die Drohne schießt zusätzlich von selbst.
+- **Gamepad:** Es schießt **R1**, am Mac auch die Taste **F**. Von selbst schießt die Drohne dann nicht.
+- Mit **Setup › Autofeuer** schießt sie immer auch von selbst.
+
 ### Tastatur (am Mac)
 
-Geflogen wird am Mac mit der RC-N1. Fehlt das Signal, zeigt der Startknopf „Steuerung verbinden“. Die Tastatur bedient alles andere:
+Geflogen wird am Mac mit der RC-N1 oder einem Gamepad. Fehlt das Signal, zeigt der Startknopf „Steuerung verbinden“. Die Tastatur bedient alles andere:
 
 | Taste | Wirkung |
 |---|---|
@@ -184,7 +190,7 @@ npm install
 Du brauchst:
 
 - Google Chrome. Ist Chrome nicht installiert, öffnet sich der Standardbrowser. Der Browser muss WebGL 2 können.
-- Eine RC-N1 mit USB-Datenkabel.
+- Eine RC-N1 mit USB-Datenkabel oder ein Gamepad, etwa einen PS5-Controller.
 
 ```sh
 npm run build:mac
@@ -263,9 +269,10 @@ Das Eingabeformat der RC-N1 orientiert sich an den Projekten [DJI_RC-N1_SIMULATO
   - Es gibt dort noch keine Ideallinie und kein Duell, obwohl die Duell-Lobby das Gebiet anbietet.
   - Auf dem iPhone ist die Karte noch nicht vermessen.
 - **RC-N1 am Mac:** Bisher nur mit einer nachgestellten Fernsteuerung geprüft, noch nicht mit einer echten.
+- **Gamepad am Mac:** Bisher nur mit einem nachgestellten Controller im Browser geprüft, noch nicht mit einem echten.
 - **RC-N1 an iPhones mit Lightning-Anschluss:** noch nicht erprobt.
 - **Abzug an der RC-N1:** Welche Taste welches Signal liefert, steht erst nach einem Gerätetest fest. Bis dahin schießt die Drohne notfalls von selbst.
-- **Gamepads:** PS4-, Xbox- und MFi-Controller sind noch nicht erprobt; R1 als Abzug ist bisher nur mit einem nachgestellten Signal geprüft.
+- **Gamepads:** PS4- und Xbox-Controller (am iPhone auch MFi) sind noch nicht erprobt; R1 als Abzug ist bisher nur mit einem nachgestellten Signal geprüft.
 - **Duell:** Zwischen zwei iPhones schon gespielt. Der Übungsgegner weicht nicht aus und landet nicht.
 - **Leistung:** Bildrate und Ladezeiten sind noch nicht für jede Karte auf dem iPhone gemessen.
 - **Nachempfunden statt gemessen:**

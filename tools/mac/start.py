@@ -125,7 +125,7 @@ class Fernsteuerung(threading.Thread):
         while True:
             orte = [self.fest] if self.fest else anschluesse()
             if not orte:
-                self.sagen('Warte auf die RC-N1: einschalten und mit dem USB-C-Anschluss unten am Gerät an den Mac stecken.')
+                self.sagen('Warte auf die RC-N1: einschalten und mit dem USB-C-Anschluss unten am Gerät an den Mac stecken. Oder einen PS5-Controller verbinden und im Spiel Kreuz drücken.')
             for ort in orte:
                 try:
                     self.verbinden(ort)
